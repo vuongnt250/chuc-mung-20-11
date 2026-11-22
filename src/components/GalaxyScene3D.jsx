@@ -1,0 +1,341 @@
+import { useEffect, useRef } from 'react';
+import * as THREE from 'three';
+import { ArrowLeft, Home, Sparkles } from 'lucide-react';
+
+function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 640;
+  const ctx = canvas.getContext('2d');
+
+  // Placeholder warm card while loading
+  ctx.fillStyle = '#1B3B2B';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const radius = 36;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(12, 12, canvas.width - 24, canvas.height - 24, radius);
+    ctx.clip();
+
+    // Cover-fit image
+    const imgRatio = img.width / img.height;
+    const boxRatio = (canvas.width - 24) / (canvas.height - 24);
+    let drawW, drawH, offsetX, offsetY;
+    if (imgRatio > boxRatio) {
+      drawH = canvas.height - 24;
+      drawW = drawH * imgRatio;
+      offsetX = 12 - (drawW - (canvas.width - 24)) / 2;
+      offsetY = 12;
+    } else {
+      drawW = canvas.width - 24;
+      drawH = drawW / imgRatio;
+      offsetX = 12;
+      offsetY = 12; // align top so faces aren't cropped
+    }
+    ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+    ctx.restore();
+
+    // Subtle glowing border
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.roundRect(12, 12, canvas.width - 24, canvas.height - 24, radius);
+    ctx.stroke();
+
+    texture.needsUpdate = true;
+  };
+  img.src = imageSrc;
+  return texture;
+}
+
+function createOrbitalTextTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 2048;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = '#FAF6EE';
+  ctx.font = 'bold 64px "Playfair Display", Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(232, 197, 123, 0.85)';
+  ctx.shadowBlur = 18;
+  ctx.fillText(
+    '✦  TRI ÂN CÔ GIÁO 12A2  •  20 / 11  •  THANH XUÂN CÓ NHAU  ✦',
+    canvas.width / 2,
+    canvas.height / 2
+  );
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  return tex;
+}
+
+export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
+  const mountRef = useRef(null);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x070510, 0.012);
+
+    const camera = new THREE.PerspectiveCamera(
+      55,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      400
+    );
+    camera.position.set(0, 7, 26);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x070510, 1);
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    const ambient = new THREE.AmbientLight(0xffe9dc, 1.4);
+    scene.add(ambient);
+    const coreLight = new THREE.PointLight(0xffb6c1, 4, 80);
+    scene.add(coreLight);
+
+    // Central Glowing Planet
+    const sphereGeo = new THREE.SphereGeometry(2.8, 48, 48);
+    const sphereMat = new THREE.MeshStandardMaterial({
+      color: 0xf7b2c4,
+      emissive: 0xc85a32,
+      emissiveIntensity: 0.45,
+      roughness: 0.25,
+      metalness: 0.15,
+    });
+    const planet = new THREE.Mesh(sphereGeo, sphereMat);
+    scene.add(planet);
+
+    // Soft Outer Halo
+    const haloGeo = new THREE.SphereGeometry(3.45, 32, 32);
+    const haloMat = new THREE.MeshBasicMaterial({
+      color: 0xe8c57b,
+      transparent: true,
+      opacity: 0.14,
+      side: THREE.BackSide,
+    });
+    scene.add(new THREE.Mesh(haloGeo, haloMat));
+
+    // Tilted Orbital Text Ring
+    const ringGeo = new THREE.CylinderGeometry(5.6, 5.6, 1.25, 64, 1, true);
+    const ringMat = new THREE.MeshBasicMaterial({
+      map: createOrbitalTextTexture(),
+      transparent: true,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const textRing = new THREE.Mesh(ringGeo, ringMat);
+    textRing.rotation.z = 0.22;
+    textRing.rotation.x = 0.18;
+    scene.add(textRing);
+
+    // Galaxy Particle Disk
+    const particleCount = 2400;
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    const palette = [
+      new THREE.Color('#E8C57B'),
+      new THREE.Color('#F48FB1'),
+      new THREE.Color('#C85A32'),
+      new THREE.Color('#90CAF9'),
+      new THREE.Color('#FAF6EE'),
+    ];
+
+    for (let i = 0; i < particleCount; i++) {
+      const i3 = i * 3;
+      const radius = 4.2 + Math.pow(Math.random(), 0.7) * 32;
+      const angle = Math.random() * Math.PI * 2;
+      const spreadY = (Math.random() - 0.5) * (1.2 + radius * 0.12);
+
+      positions[i3] = Math.cos(angle) * radius;
+      positions[i3 + 1] = spreadY;
+      positions[i3 + 2] = Math.sin(angle) * radius;
+
+      const c = palette[Math.floor(Math.random() * palette.length)];
+      colors[i3] = c.r;
+      colors[i3 + 1] = c.g;
+      colors[i3 + 2] = c.b;
+    }
+
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const starMat = new THREE.PointsMaterial({
+      size: 0.19,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const galaxyPoints = new THREE.Points(starGeo, starMat);
+    scene.add(galaxyPoints);
+
+    // Orbiting 3D Photo Cards (Cô Giáo & 12A2)
+    const texTeacher = createRoundedPhotoTexture('./images/co-giao-12a2.jpg', '#E8C57B');
+    const texClass = createRoundedPhotoTexture('./images/logo-12a2.jpg', '#90CAF9');
+
+    const cardGeo = new THREE.PlaneGeometry(2.3, 2.85);
+    const photoGroup = new THREE.Group();
+    const cardData = [];
+    const totalCards = 28;
+
+    for (let i = 0; i < totalCards; i++) {
+      const isTeacher = i % 2 === 0;
+      const mat = new THREE.MeshBasicMaterial({
+        map: isTeacher ? texTeacher : texClass,
+        side: THREE.DoubleSide,
+        transparent: true,
+      });
+      const mesh = new THREE.Mesh(cardGeo, mat);
+      const orbitRadius = 8.5 + (i % 4) * 3.1;
+      const baseAngle = (i / totalCards) * Math.PI * 2;
+      const yOffset = ((i % 5) - 2) * 1.15;
+
+      mesh.position.set(
+        Math.cos(baseAngle) * orbitRadius,
+        yOffset,
+        Math.sin(baseAngle) * orbitRadius
+      );
+      photoGroup.add(mesh);
+      cardData.push({ mesh, orbitRadius, baseAngle, yOffset, speed: 0.14 + (i % 3) * 0.03 });
+    }
+    scene.add(photoGroup);
+
+    // Pointer drag interaction
+    let isDragging = false;
+    let prevX = 0;
+    let prevY = 0;
+    let targetRotY = 0;
+    let targetRotX = 0.15;
+
+    const onPointerDown = (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    };
+    const onPointerMove = (e) => {
+      if (!isDragging) return;
+      targetRotY += (e.clientX - prevX) * 0.005;
+      targetRotX = Math.max(-0.6, Math.min(0.8, targetRotX + (e.clientY - prevY) * 0.004));
+      prevX = e.clientX;
+      prevY = e.clientY;
+    };
+    const onPointerUp = () => {
+      isDragging = false;
+    };
+
+    const dom = renderer.domElement;
+    dom.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+
+    const onResize = () => {
+      if (!container) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    };
+    window.addEventListener('resize', onResize);
+
+    const clock = new THREE.Clock();
+    let animId;
+
+    const animate = () => {
+      animId = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      planet.rotation.y = t * 0.25;
+      textRing.rotation.y = -t * 0.32;
+      galaxyPoints.rotation.y = t * 0.04;
+
+      if (!isDragging) {
+        targetRotY += 0.0018;
+      }
+
+      // Smooth camera orbit + gentle zoom breathing
+      const camRadius = 24 + Math.sin(t * 0.35) * 4.5;
+      camera.position.x = Math.sin(targetRotY) * camRadius;
+      camera.position.z = Math.cos(targetRotY) * camRadius;
+      camera.position.y = 4.5 + targetRotX * 14 + Math.sin(t * 0.4) * 1.2;
+      camera.lookAt(0, 0, 0);
+
+      for (const item of cardData) {
+        const a = item.baseAngle + t * item.speed;
+        item.mesh.position.x = Math.cos(a) * item.orbitRadius;
+        item.mesh.position.z = Math.sin(a) * item.orbitRadius;
+        item.mesh.position.y = item.yOffset + Math.sin(t * 1.2 + item.baseAngle) * 0.35;
+        item.mesh.lookAt(camera.position);
+      }
+
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animId);
+      dom.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('resize', onResize);
+      renderer.dispose();
+      if (dom.parentNode === container) {
+        container.removeChild(dom);
+      }
+    };
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-50 bg-[#070510]">
+      <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+
+      {/* Top Overlay Controls */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 flex items-center justify-between p-4 sm:p-6">
+        <button
+          type="button"
+          onClick={onBackToLetter}
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#FAF6EE]/20 bg-[#12281D]/70 px-4 py-2 text-xs font-semibold text-[#FAF6EE] backdrop-blur-md transition hover:bg-[#1B3B2B]"
+        >
+          <ArrowLeft className="h-4 w-4 text-[#E8C57B]" />
+          Đọc lại thư 12A2
+        </button>
+
+        <button
+          type="button"
+          onClick={onEnterMainSite}
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-4 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg transition hover:bg-[#B24B26]"
+        >
+          <Home className="h-4 w-4" />
+          Vào Trang Lưu Bút 20/11
+        </button>
+      </div>
+
+      {/* Bottom Hint */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-5 flex justify-center px-4">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#E8C57B]/30 bg-[#070510]/70 px-4 py-2 text-xs text-[#FAF6EE]/90 backdrop-blur-md">
+          <Sparkles className="h-3.5 w-3.5 text-[#E8C57B]" />
+          <span>Kéo để xoay dải ngân hà kỷ niệm Cô Giáo & 12A2</span>
+        </div>
+      </div>
+    </div>
+  );
+}

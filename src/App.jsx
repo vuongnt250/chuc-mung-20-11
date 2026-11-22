@@ -9,6 +9,7 @@ import QuotesCarousel from './components/QuotesCarousel';
 import Footer from './components/Footer';
 import QrShareModal from './components/QrShareModal';
 import WishDetailView from './components/WishDetailView';
+import SurpriseExperience from './components/SurpriseExperience';
 import { INITIAL_WALL_POSTS } from './data/wishesData';
 import {
   createWallPost,
@@ -68,7 +69,7 @@ function buildWishUrl(post) {
 export default function App() {
   const [activePage, setActivePage] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-    return params.get('wish') ? 'wish' : 'home';
+    return params.get('wish') ? 'wish' : 'surprise';
   });
   const [selectedWishId, setSelectedWishId] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -158,12 +159,19 @@ export default function App() {
     });
   };
 
+  if (activePage === 'surprise') {
+    return (
+      <SurpriseExperience onEnterMainSite={() => handleNavigate('home')} />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF6EE] text-[#1E1D1B]">
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
         onOpenQr={handleOpenSiteQr}
+        onOpenSurprise={() => handleNavigate('surprise')}
       />
       <main>
         {activePage === 'studio' ? (

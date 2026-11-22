@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Menu, PenTool, QrCode, X } from 'lucide-react';
+import { BookOpen, Menu, PenTool, QrCode, Sparkles, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { id: 'thu-12a2', label: 'Thư Gửi Cô 12A2' },
@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { id: 'danh-ngon', label: 'Lời Vàng Ý Ngọc' },
 ];
 
-export default function Navbar({ activePage, onNavigate, onOpenQr }) {
+export default function Navbar({ activePage, onNavigate, onOpenQr, onOpenSurprise }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = (sectionId) => {
@@ -51,7 +51,17 @@ export default function Navbar({ activePage, onNavigate, onOpenQr }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenSurprise}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#C85A32]/30 bg-[#C85A32]/10 px-3 py-2 text-xs font-semibold text-[#C85A32] transition hover:bg-[#C85A32] hover:text-[#FAF6EE] sm:text-sm"
+            title="Xem hiệu ứng Bó hoa & Ngân hà 3D"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Quà 3D</span>
+          </button>
+
           <button
             type="button"
             onClick={onOpenQr}
