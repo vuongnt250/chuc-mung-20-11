@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { ArrowLeft, Home, Sparkles } from 'lucide-react';
+import { ArrowLeft, Home, Sparkles, ZoomIn, ZoomOut } from 'lucide-react';
 
 function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
   const canvas = document.createElement('canvas');
@@ -8,7 +8,6 @@ function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
   canvas.height = 640;
   const ctx = canvas.getContext('2d');
 
-  // Placeholder warm card while loading
   ctx.fillStyle = '#1B3B2B';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -26,7 +25,6 @@ function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
     ctx.roundRect(12, 12, canvas.width - 24, canvas.height - 24, radius);
     ctx.clip();
 
-    // Cover-fit image
     const imgRatio = img.width / img.height;
     const boxRatio = (canvas.width - 24) / (canvas.height - 24);
     let drawW, drawH, offsetX, offsetY;
@@ -39,17 +37,46 @@ function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
       drawW = canvas.width - 24;
       drawH = drawW / imgRatio;
       offsetX = 12;
-      offsetY = 12; // align top so faces aren't cropped
+      offsetY = 12;
     }
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
     ctx.restore();
 
-    // Subtle glowing border
     ctx.strokeStyle = borderColor;
     ctx.lineWidth = 8;
     ctx.beginPath();
     ctx.roundRect(12, 12, canvas.width - 24, canvas.height - 24, radius);
     ctx.stroke();
+
+    texture.needsUpdate = true;
+  };
+  img.src = imageSrc;
+  return texture;
+}
+
+function createSphereWrapTexture(imageSrc) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#2B1422';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    // Tile 2x horizontally so Cô Phượng's portrait wraps cleanly around the entire sphere
+    const halfW = canvas.width / 2;
+    ctx.drawImage(img, 0, 0, halfW, canvas.height);
+    ctx.save();
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(img, 0, 0, halfW, canvas.height);
+    ctx.restore();
 
     texture.needsUpdate = true;
   };
@@ -84,13 +111,18 @@ function createOrbitalTextTexture() {
 
 export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
   const mountRef = useRef(null);
+  const zoomTargetRef = useRef(26);
+
+  const adjustZoom = (delta) => {
+    zoomTargetRef.current = Math.max(9, Math.min(58, zoomTargetRef.current + delta));
+  };
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x070510, 0.012);
+    scene.fog = new THREE.FogExp2(0x070510, 0.01);
 
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -106,36 +138,31 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     renderer.setClearColor(0x070510, 1);
     container.appendChild(renderer.domElement);
 
-    // Lighting
-    const ambient = new THREE.AmbientLight(0xffe9dc, 1.4);
+    const ambient = new THREE.AmbientLight(0xffffff, 1.35);
     scene.add(ambient);
-    const coreLight = new THREE.PointLight(0xffb6c1, 4, 80);
+    const coreLight = new THREE.PointLight(0xffb6c1, 3, 90);
     scene.add(coreLight);
 
-    // Central Glowing Planet
-    const sphereGeo = new THREE.SphereGeometry(2.8, 48, 48);
-    const sphereMat = new THREE.MeshStandardMaterial({
-      color: 0xf7b2c4,
-      emissive: 0xc85a32,
-      emissiveIntensity: 0.45,
-      roughness: 0.25,
-      metalness: 0.15,
+    // Central Photo-Wrapped Planet (Ảnh Cô Phượng bọc quanh quả cầu)
+    const sphereGeo = new THREE.SphereGeometry(3.2, 64, 64);
+    const sphereMat = new THREE.MeshBasicMaterial({
+      map: createSphereWrapTexture('./images/co-phuong-sinh-nhat.jpg'),
     });
     const planet = new THREE.Mesh(sphereGeo, sphereMat);
     scene.add(planet);
 
-    // Soft Outer Halo
-    const haloGeo = new THREE.SphereGeometry(3.45, 32, 32);
+    // Soft Golden Outer Halo
+    const haloGeo = new THREE.SphereGeometry(3.75, 32, 32);
     const haloMat = new THREE.MeshBasicMaterial({
       color: 0xe8c57b,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.16,
       side: THREE.BackSide,
     });
     scene.add(new THREE.Mesh(haloGeo, haloMat));
 
     // Tilted Orbital Text Ring
-    const ringGeo = new THREE.CylinderGeometry(5.6, 5.6, 1.25, 64, 1, true);
+    const ringGeo = new THREE.CylinderGeometry(5.8, 5.8, 1.25, 64, 1, true);
     const ringMat = new THREE.MeshBasicMaterial({
       map: createOrbitalTextTexture(),
       transparent: true,
@@ -148,7 +175,7 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     scene.add(textRing);
 
     // Galaxy Particle Disk
-    const particleCount = 2400;
+    const particleCount = 2600;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
     const palette = [
@@ -161,7 +188,7 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
 
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      const radius = 4.2 + Math.pow(Math.random(), 0.7) * 32;
+      const radius = 4.6 + Math.pow(Math.random(), 0.7) * 36;
       const angle = Math.random() * Math.PI * 2;
       const spreadY = (Math.random() - 0.5) * (1.2 + radius * 0.12);
 
@@ -180,7 +207,7 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const starMat = new THREE.PointsMaterial({
-      size: 0.19,
+      size: 0.2,
       vertexColors: true,
       transparent: true,
       opacity: 0.9,
@@ -217,9 +244,9 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
         transparent: true,
       });
       const mesh = new THREE.Mesh(cardGeo, mat);
-      const orbitRadius = 8.5 + (i % 4) * 3.1;
+      const orbitRadius = 9.5 + (i % 4) * 3.2;
       const baseAngle = (i / totalCards) * Math.PI * 2;
-      const yOffset = ((i % 5) - 2) * 1.15;
+      const yOffset = ((i % 5) - 2) * 1.25;
 
       mesh.position.set(
         Math.cos(baseAngle) * orbitRadius,
@@ -227,16 +254,18 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
         Math.sin(baseAngle) * orbitRadius
       );
       photoGroup.add(mesh);
-      cardData.push({ mesh, orbitRadius, baseAngle, yOffset, speed: 0.14 + (i % 3) * 0.03 });
+      cardData.push({ mesh, orbitRadius, baseAngle, yOffset, speed: 0.13 + (i % 3) * 0.03 });
     }
     scene.add(photoGroup);
 
-    // Pointer drag interaction
+    // Pointer drag + wheel + pinch-to-zoom interaction
     let isDragging = false;
     let prevX = 0;
     let prevY = 0;
     let targetRotY = 0;
     let targetRotX = 0.15;
+    let currentCamRadius = zoomTargetRef.current;
+    let pinchStartDist = null;
 
     const onPointerDown = (e) => {
       isDragging = true;
@@ -253,9 +282,30 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const onPointerUp = () => {
       isDragging = false;
     };
+    const onWheel = (e) => {
+      e.preventDefault();
+      adjustZoom(e.deltaY * 0.02);
+    };
+    const onTouchMove = (e) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        if (pinchStartDist !== null) {
+          adjustZoom((pinchStartDist - dist) * 0.08);
+        }
+        pinchStartDist = dist;
+      }
+    };
+    const onTouchEnd = () => {
+      pinchStartDist = null;
+    };
 
     const dom = renderer.domElement;
     dom.addEventListener('pointerdown', onPointerDown);
+    dom.addEventListener('wheel', onWheel, { passive: false });
+    dom.addEventListener('touchmove', onTouchMove, { passive: true });
+    dom.addEventListener('touchend', onTouchEnd);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
 
@@ -274,7 +324,7 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
       animId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      planet.rotation.y = t * 0.25;
+      planet.rotation.y = t * 0.22;
       textRing.rotation.y = -t * 0.32;
       galaxyPoints.rotation.y = t * 0.04;
 
@@ -282,11 +332,11 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
         targetRotY += 0.0018;
       }
 
-      // Smooth camera orbit + gentle zoom breathing
-      const camRadius = 24 + Math.sin(t * 0.35) * 4.5;
-      camera.position.x = Math.sin(targetRotY) * camRadius;
-      camera.position.z = Math.cos(targetRotY) * camRadius;
-      camera.position.y = 4.5 + targetRotX * 14 + Math.sin(t * 0.4) * 1.2;
+      // Smoothly interpolate zoom radius
+      currentCamRadius += (zoomTargetRef.current - currentCamRadius) * 0.08;
+      camera.position.x = Math.sin(targetRotY) * currentCamRadius;
+      camera.position.z = Math.cos(targetRotY) * currentCamRadius;
+      camera.position.y = 3.5 + targetRotX * (currentCamRadius * 0.5);
       camera.lookAt(0, 0, 0);
 
       for (const item of cardData) {
@@ -304,6 +354,9 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     return () => {
       cancelAnimationFrame(animId);
       dom.removeEventListener('pointerdown', onPointerDown);
+      dom.removeEventListener('wheel', onWheel);
+      dom.removeEventListener('touchmove', onTouchMove);
+      dom.removeEventListener('touchend', onTouchEnd);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('resize', onResize);
@@ -339,11 +392,30 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
         </button>
       </div>
 
-      {/* Bottom Hint */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-5 flex justify-center px-4">
+      {/* Zoom Controls + Bottom Hint */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-5 flex flex-col items-center gap-3 px-4">
+        <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => adjustZoom(-5)}
+            aria-label="Phóng to"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C57B]/35 bg-[#070510]/80 text-[#FAF6EE] backdrop-blur-md transition hover:bg-[#1B3B2B]"
+          >
+            <ZoomIn className="h-4 w-4 text-[#E8C57B]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => adjustZoom(5)}
+            aria-label="Thu nhỏ"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C57B]/35 bg-[#070510]/80 text-[#FAF6EE] backdrop-blur-md transition hover:bg-[#1B3B2B]"
+          >
+            <ZoomOut className="h-4 w-4 text-[#E8C57B]" />
+          </button>
+        </div>
+
         <div className="inline-flex items-center gap-2 rounded-full border border-[#E8C57B]/30 bg-[#070510]/70 px-4 py-2 text-xs text-[#FAF6EE]/90 backdrop-blur-md">
           <Sparkles className="h-3.5 w-3.5 text-[#E8C57B]" />
-          <span>Kéo để xoay dải ngân hà kỷ niệm Cô Giáo & 12A2</span>
+          <span>Kéo để xoay • Cuộn chuột / chụm ngón tay để phóng to thu nhỏ</span>
         </div>
       </div>
     </div>
