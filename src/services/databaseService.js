@@ -63,8 +63,10 @@ export async function fetchWallPosts() {
       likes: r.likes ?? 0,
       date: r.date_label || '20/11',
     }));
-    writeLocal(STORAGE_KEYS.posts, mapped);
-    return mapped;
+    const existingIds = new Set(mapped.map((m) => m.id));
+    const merged = [...mapped, ...INITIAL_WALL_POSTS.filter((p) => !existingIds.has(p.id))];
+    writeLocal(STORAGE_KEYS.posts, merged);
+    return merged;
   } catch {
     return localPosts;
   }
