@@ -71,7 +71,7 @@ function createOrbitalTextTexture() {
   ctx.shadowColor = 'rgba(232, 197, 123, 0.85)';
   ctx.shadowBlur = 18;
   ctx.fillText(
-    '✦  TRI ÂN CÔ GIÁO 12A2  •  20 / 11  •  THANH XUÂN CÓ NHAU  ✦',
+    '✦  CHÚC MỪNG SINH NHẬT CÔ NGUYỄN THỊ PHƯỢNG  •  12A2  ✦',
     canvas.width / 2,
     canvas.height / 2
   );
@@ -190,19 +190,20 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const galaxyPoints = new THREE.Points(starGeo, starMat);
     scene.add(galaxyPoints);
 
-    // Orbiting 3D Photo Cards (Cô Giáo & 12A2)
+    // Orbiting 3D Photo Cards (Cô Phượng & 12A2)
+    const texPhuong = createRoundedPhotoTexture('./images/co-phuong-sinh-nhat.jpg', '#F48FB1');
     const texTeacher = createRoundedPhotoTexture('./images/co-giao-12a2.jpg', '#E8C57B');
     const texClass = createRoundedPhotoTexture('./images/logo-12a2.jpg', '#90CAF9');
+    const cardTextures = [texPhuong, texTeacher, texClass];
 
     const cardGeo = new THREE.PlaneGeometry(2.3, 2.85);
     const photoGroup = new THREE.Group();
     const cardData = [];
-    const totalCards = 28;
+    const totalCards = 30;
 
     for (let i = 0; i < totalCards; i++) {
-      const isTeacher = i % 2 === 0;
       const mat = new THREE.MeshBasicMaterial({
-        map: isTeacher ? texTeacher : texClass,
+        map: cardTextures[i % cardTextures.length],
         side: THREE.DoubleSide,
         transparent: true,
       });

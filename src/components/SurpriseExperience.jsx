@@ -4,12 +4,13 @@ import { ArrowRight, Heart, MailOpen, Sparkles, X } from 'lucide-react';
 import GalaxyScene3D from './GalaxyScene3D';
 
 const TYPEWRITER_LINES = [
-  'Kính gửi Cô Giáo Chủ Nhiệm — Người đặc biệt của 12A2!',
-  'Nhân ngày Nhà giáo Việt Nam 20/11, tập thể Gái xinh 12A2 xin gửi tặng cô những lời chúc chân thành nhất.',
-  'Cảm ơn cô vì đã luôn tận tình dạy dỗ, kiên nhẫn đồng hành và bao dung với những lần nghịch ngợm, ồn ào của 12A2.',
-  'Chúc cô luôn mạnh khỏe, bình an, ngày càng xinh đẹp, rạng rỡ và giữ mãi nụ cười thật tươi trên môi.',
-  'Cô là thanh xuân của nghề giáo, là một phần ký ức không thể thiếu trong những năm tháng tuổi trẻ của 12A2.',
-  '🌹 Thương chúc cô thật nhiều hạnh phúc! — Gái xinh 12A2 gửi cô 💗',
+  '🌷 CHÚC MỪNG SINH NHẬT CÔ NGUYỄN THỊ PHƯỢNG – NGƯỜI CÔ ĐẶC BIỆT CỦA 12A2 💗',
+  'Cả một đời tận tụy với những chuyến đò, cô đã dành biết bao tâm huyết, yêu thương và sự kiên nhẫn để dìu dắt từng thế hệ học trò đến bến bờ tri thức. Cô Phượng ơi, đồng hành cùng một tập thể 12A2 đôi khi nghịch ngợm, bướng bỉnh, lắm trò và chẳng ít lần khiến cô phải đau đầu, chắc hẳn cô cũng đã có những lúc mệt mỏi lắm phải không ạ?',
+  'Có lẽ chúng em chưa đủ trưởng thành để hiểu hết những vất vả phía sau công việc của cô. Chưa hiểu hết những lo lắng, những lần nhắc nhở, những lời trách mắng tưởng chừng nghiêm khắc nhưng lại chứa đựng biết bao yêu thương. Cảm ơn cô vì đã luôn kiên nhẫn, bao dung và đồng hành cùng chúng em trong những năm tháng thanh xuân đáng nhớ nhất. Dẫu 12A2 không phải là một tập thể hoàn hảo, nhưng thật may mắn vì trên hành trình ấy, chúng em có cô – một người giáo viên chủ nhiệm luôn dành cho học trò sự quan tâm chân thành.',
+  'Nhân ngày sinh nhật cô Nguyễn Thị Phượng, Gái Xinh 12A2 xin gửi đến cô những lời chúc tốt đẹp và chân thành nhất. Chúc cô tuổi mới luôn mạnh khỏe, bình an, hạnh phúc, nhan sắc ngày càng thăng hạng, tiền tài rủng rỉnh, niềm vui luôn ngập tràn và mọi điều mong ước đều trở thành hiện thực. Mong cô sẽ luôn giữ được nụ cười rạng rỡ, sự trẻ trung và nhiệt huyết với nghề. Chúc những ngày tháng phía trước của cô không chỉ có phấn trắng, bảng đen và những trang giáo án mà còn có thật nhiều niềm vui, yêu thương và những khoảnh khắc bình yên.',
+  'Cô ơi, chúng em không có món quà nào quá đắt tiền, cũng chẳng có điều gì lớn lao để đền đáp những tình cảm cô đã dành cho mình. Chúng em chỉ có một tập thể học trò đôi khi hơi ồn ào, một chút tinh nghịch và thật nhiều tình cảm chân thành muốn gửi đến cô. Mong rằng cô sẽ luôn tự hào vì đã từng có một 12A2 trong hành trình làm nghề của mình.',
+  'Chúc mừng sinh nhật cô Phượng! Cảm ơn cô vì đã xuất hiện trong thanh xuân của chúng em. Sau này, dù mỗi người có đi về một phương trời khác nhau, chúng em vẫn mong cô luôn nhớ rằng đã từng có một tập thể 12A2 thương cô, quý cô và biết ơn cô rất nhiều!',
+  '💗 Thương chúc cô một đời bình an, vạn điều như ý. Từ Gái Xinh 12A2 với tất cả yêu thương! 💗',
 ];
 
 export default function SurpriseExperience({ onEnterMainSite }) {
@@ -158,7 +159,7 @@ export default function SurpriseExperience({ onEnterMainSite }) {
               />
               <text className="fill-[#C93B5B] font-serif text-[13px] font-semibold tracking-wider">
                 <textPath href="#heartCurveText" startOffset="50%" textAnchor="middle">
-                  🌹 Chúc mừng Ngày Nhà giáo Việt Nam 20/11 🌹
+                  🌹 Chúc Mừng Sinh Nhật Cô Nguyễn Thị Phượng 🌹
                 </textPath>
               </text>
             </svg>
@@ -176,7 +177,7 @@ export default function SurpriseExperience({ onEnterMainSite }) {
                   <Heart className="h-3.5 w-3.5 fill-current" />
                 </div>
                 <p className="font-serif text-lg font-bold text-[#7A2E3A]">
-                  Kính gửi Cô Giáo 12A2!
+                  Gửi Cô Phượng 12A2!
                 </p>
                 <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#D9385A] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition group-hover:bg-[#B82746]">
                   <MailOpen className="h-3.5 w-3.5" />
@@ -204,14 +205,26 @@ export default function SurpriseExperience({ onEnterMainSite }) {
             </button>
 
             <div className="relative z-10">
-              <div className="mb-4 flex items-center gap-2 text-[#D9385A]">
-                <Heart className="h-4 w-4 fill-current" />
-                <span className="text-xs font-semibold tracking-widest uppercase">
-                  Thư Chúc 20/11 • Tập Thể 12A2
-                </span>
+              <div className="mb-4 flex items-center gap-3">
+                <img
+                  src="./images/co-phuong-sinh-nhat.jpg"
+                  alt="Cô Nguyễn Thị Phượng"
+                  className="h-14 w-14 rounded-2xl border-2 border-[#F2A6B8] object-cover object-top shadow-sm"
+                />
+                <div>
+                  <div className="flex items-center gap-1.5 text-[#D9385A]">
+                    <Heart className="h-3.5 w-3.5 fill-current" />
+                    <span className="text-[11px] font-semibold tracking-widest uppercase">
+                      Sinh Nhật Cô Phượng • 12A2
+                    </span>
+                  </div>
+                  <p className="font-serif text-base font-bold text-[#7A2E3A]">
+                    Cô Nguyễn Thị Phượng
+                  </p>
+                </div>
               </div>
 
-              <div className="max-h-[54vh] overflow-y-auto pr-2 whitespace-pre-line font-sans text-sm leading-relaxed text-[#332B2E] sm:text-base">
+              <div className="max-h-[48vh] overflow-y-auto pr-2 whitespace-pre-line font-sans text-sm leading-relaxed text-[#332B2E] sm:text-base">
                 {typedText}
                 {!typingDone && (
                   <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-[#D9385A]" />
