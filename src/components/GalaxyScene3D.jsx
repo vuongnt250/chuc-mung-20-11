@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { ArrowLeft, Home, Sparkles, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
 
 function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
   const canvas = document.createElement('canvas');
@@ -230,12 +230,12 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const galaxyPoints = new THREE.Points(starGeo, starMat);
     scene.add(galaxyPoints);
 
-    // Orbiting 3D Photo Cards (Cô Phượng & 27 ảnh kỷ niệm 12A2)
+    // Orbiting 3D Photo Cards (Cô Phượng & 31 ảnh kỷ niệm 12A2)
     const galaxyPhotos = [
       './images/co-phuong-sinh-nhat.jpg',
       './images/co-giao-12a2.jpg',
       './images/logo-12a2.jpg',
-      ...Array.from({ length: 27 }, (_, idx) => {
+      ...Array.from({ length: 31 }, (_, idx) => {
         const num = String(idx + 1).padStart(2, '0');
         return `./images/galaxy/mem-${num}.jpg`;
       }),
@@ -411,33 +411,6 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
           <Home className="h-4 w-4" />
           Vào Trang Lưu Bút 20/11
         </button>
-      </div>
-
-      {/* Zoom Controls + Bottom Hint */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-5 flex flex-col items-center gap-3 px-4">
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => adjustZoom(-5)}
-            aria-label="Phóng to"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C57B]/35 bg-[#070510]/80 text-[#FAF6EE] backdrop-blur-md transition hover:bg-[#1B3B2B]"
-          >
-            <ZoomIn className="h-4 w-4 text-[#E8C57B]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => adjustZoom(5)}
-            aria-label="Thu nhỏ"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8C57B]/35 bg-[#070510]/80 text-[#FAF6EE] backdrop-blur-md transition hover:bg-[#1B3B2B]"
-          >
-            <ZoomOut className="h-4 w-4 text-[#E8C57B]" />
-          </button>
-        </div>
-
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#E8C57B]/30 bg-[#070510]/70 px-4 py-2 text-xs text-[#FAF6EE]/90 backdrop-blur-md">
-          <Sparkles className="h-3.5 w-3.5 text-[#E8C57B]" />
-          <span>Kéo để xoay • Cuộn chuột / chụm ngón tay để phóng to thu nhỏ</span>
-        </div>
       </div>
     </div>
   );
