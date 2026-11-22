@@ -190,16 +190,25 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const galaxyPoints = new THREE.Points(starGeo, starMat);
     scene.add(galaxyPoints);
 
-    // Orbiting 3D Photo Cards (Cô Phượng & 12A2)
-    const texPhuong = createRoundedPhotoTexture('./images/co-phuong-sinh-nhat.jpg', '#F48FB1');
-    const texTeacher = createRoundedPhotoTexture('./images/co-giao-12a2.jpg', '#E8C57B');
-    const texClass = createRoundedPhotoTexture('./images/logo-12a2.jpg', '#90CAF9');
-    const cardTextures = [texPhuong, texTeacher, texClass];
+    // Orbiting 3D Photo Cards (Cô Phượng & 22 ảnh kỷ niệm 12A2)
+    const galaxyPhotos = [
+      './images/co-phuong-sinh-nhat.jpg',
+      './images/co-giao-12a2.jpg',
+      './images/logo-12a2.jpg',
+      ...Array.from({ length: 22 }, (_, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        return `./images/galaxy/mem-${num}.jpg`;
+      }),
+    ];
+    const borderPalette = ['#F48FB1', '#E8C57B', '#90CAF9', '#FAF6EE'];
+    const cardTextures = galaxyPhotos.map((src, idx) =>
+      createRoundedPhotoTexture(src, borderPalette[idx % borderPalette.length])
+    );
 
     const cardGeo = new THREE.PlaneGeometry(2.3, 2.85);
     const photoGroup = new THREE.Group();
     const cardData = [];
-    const totalCards = 30;
+    const totalCards = 36;
 
     for (let i = 0; i < totalCards; i++) {
       const mat = new THREE.MeshBasicMaterial({
