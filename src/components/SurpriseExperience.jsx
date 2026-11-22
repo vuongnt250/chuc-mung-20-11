@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { ArrowRight, Heart, MailOpen, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Film, Heart, MailOpen, Sparkles, X } from 'lucide-react';
 import GalaxyScene3D from './GalaxyScene3D';
 import PetalHeartsCanvas from './PetalHeartsCanvas';
+import VideoMemoryModal from './VideoMemoryModal';
 
 const TYPEWRITER_LINES = [
   'Cả một đời tận tụy với những chuyến đò, cô đã dành biết bao tâm huyết, yêu thương và sự kiên nhẫn để dìu dắt từng thế hệ học trò đến bến bờ tri thức. Cô Phượng ơi, đồng hành cùng một tập thể 12A2 đôi khi nghịch ngợm, bướng bỉnh, lắm trò và chẳng ít lần khiến cô phải đau đầu, chắc hẳn cô cũng đã có những lúc mệt mỏi lắm phải không ạ?',
@@ -20,6 +21,7 @@ export default function SurpriseExperience({ onEnterMainSite }) {
   const [typingDone, setTypingDone] = useState(false);
   const [showHeart, setShowHeart] = useState(false);
   const [archTyped, setArchTyped] = useState('');
+  const [videoOpen, setVideoOpen] = useState(false);
 
   const fullLetter = TYPEWRITER_LINES.join('\n\n');
 
@@ -279,6 +281,15 @@ export default function SurpriseExperience({ onEnterMainSite }) {
                   <Sparkles className="h-4 w-4 text-[#E8C57B]" />
                   Mở Ngân Hà Kỷ Niệm 3D
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
+                  className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C85A32]/35 bg-[#FAF6EE] px-5 py-2.5 text-xs font-semibold text-[#7A2E3A] transition hover:bg-[#FDECEF]"
+                >
+                  <Film className="h-4 w-4 text-[#C85A32]" />
+                  Xem Video Kỷ Niệm
+                </button>
               </div>
 
               {/* Right Column: Full Letter Without Scrolling */}
@@ -312,6 +323,8 @@ export default function SurpriseExperience({ onEnterMainSite }) {
           </div>
         </div>
       )}
+
+      <VideoMemoryModal isOpen={videoOpen} onClose={() => setVideoOpen(false)} />
     </div>
   );
 }

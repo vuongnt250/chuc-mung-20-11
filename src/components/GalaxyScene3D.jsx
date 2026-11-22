@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { ArrowLeft, Home } from 'lucide-react';
+import { ArrowLeft, Film, Home } from 'lucide-react';
+import VideoMemoryModal from './VideoMemoryModal';
 
 function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
   const canvas = document.createElement('canvas');
@@ -125,6 +126,7 @@ function createOrbitalTextTexture() {
 export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
   const mountRef = useRef(null);
   const zoomTargetRef = useRef(26);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   const adjustZoom = (delta) => {
     zoomTargetRef.current = Math.max(9, Math.min(58, zoomTargetRef.current + delta));
@@ -403,15 +405,28 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
           Đọc lại thư 12A2
         </button>
 
-        <button
-          type="button"
-          onClick={onEnterMainSite}
-          className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-4 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg transition hover:bg-[#B24B26]"
-        >
-          <Home className="h-4 w-4" />
-          Vào Trang Lưu Bút 20/11
-        </button>
+        <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setVideoOpen(true)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#E8C57B]/40 bg-[#1B3B2B]/85 px-4 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg backdrop-blur-md transition hover:bg-[#254E39]"
+          >
+            <Film className="h-4 w-4 text-[#E8C57B]" />
+            Xem Video Kỷ Niệm
+          </button>
+
+          <button
+            type="button"
+            onClick={onEnterMainSite}
+            className="inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-4 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg transition hover:bg-[#B24B26]"
+          >
+            <Home className="h-4 w-4" />
+            Vào Trang Lưu Bút 20/11
+          </button>
+        </div>
       </div>
+
+      <VideoMemoryModal isOpen={videoOpen} onClose={() => setVideoOpen(false)} />
     </div>
   );
 }

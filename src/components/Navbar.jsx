@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Menu, PenTool, QrCode, Sparkles, X } from 'lucide-react';
+import { BookOpen, Film, Menu, PenTool, QrCode, Sparkles, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { id: 'thu-12a2', label: 'Thư Gửi Cô 12A2' },
@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { id: 'danh-ngon', label: 'Lời Vàng Ý Ngọc' },
 ];
 
-export default function Navbar({ activePage, onNavigate, onOpenQr, onOpenSurprise }) {
+export default function Navbar({ activePage, onNavigate, onOpenQr, onOpenSurprise, onOpenVideo }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = (sectionId) => {
@@ -52,6 +52,16 @@ export default function Navbar({ activePage, onNavigate, onOpenQr, onOpenSurpris
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenVideo}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1E1D1B]/15 bg-[#FAF6EE] px-3 py-2 text-xs font-semibold text-[#1E1D1B] transition hover:border-[#C85A32]/50 hover:text-[#C85A32] sm:text-sm"
+            title="Xem video kỷ niệm 12A2"
+          >
+            <Film className="h-3.5 w-3.5 text-[#C85A32]" />
+            <span className="hidden md:inline">Video</span>
+          </button>
+
           <button
             type="button"
             onClick={onOpenSurprise}
