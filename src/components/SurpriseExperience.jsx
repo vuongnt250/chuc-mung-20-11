@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { ArrowRight, Heart, MailOpen, Sparkles, X } from 'lucide-react';
 import GalaxyScene3D from './GalaxyScene3D';
+import PetalHeartsCanvas from './PetalHeartsCanvas';
 
 const TYPEWRITER_LINES = [
   'Cả một đời tận tụy với những chuyến đò, cô đã dành biết bao tâm huyết, yêu thương và sự kiên nhẫn để dìu dắt từng thế hệ học trò đến bến bờ tri thức. Cô Phượng ơi, đồng hành cùng một tập thể 12A2 đôi khi nghịch ngợm, bướng bỉnh, lắm trò và chẳng ít lần khiến cô phải đau đầu, chắc hẳn cô cũng đã có những lúc mệt mỏi lắm phải không ạ?',
@@ -92,7 +93,9 @@ export default function SurpriseExperience({ onEnterMainSite }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-[#FDECEF] p-4">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-[radial-gradient(circle_at_50%_40%,#FFF5F7_0%,#FDECEF_48%,#F8D7E0_100%)] p-4">
+      <PetalHeartsCanvas />
+
       {/* Skip / Enter Main Site button */}
       <button
         type="button"
@@ -105,9 +108,9 @@ export default function SurpriseExperience({ onEnterMainSite }) {
 
       {/* STAGE 1: Realistic Rose Bouquet */}
       {stage === 'bouquet' && (
-        <div className="flex flex-col items-center text-center animate-fade-in-up">
-          <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#C85A32]/25 bg-[#FFFDF9]/85 px-4 py-1.5 text-xs font-semibold text-[#C85A32] shadow-xs">
-            <Sparkles className="h-3.5 w-3.5" />
+        <div className="relative z-10 flex flex-col items-center text-center animate-fade-in-up">
+          <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#C85A32]/25 bg-[#FFFDF9]/90 px-4 py-1.5 text-xs font-semibold text-[#C85A32] shadow-sm backdrop-blur">
+            <Sparkles className="h-3.5 w-3.5 text-[#E8C57B]" />
             Món Quà Đặc Biệt Từ 12A2
           </span>
 
@@ -117,14 +120,16 @@ export default function SurpriseExperience({ onEnterMainSite }) {
             className="group relative my-2 cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
             aria-label="Chạm vào bó hoa để mở quà"
           >
+            {/* Soft Glowing Aura Behind Bouquet */}
+            <div className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-[#F48FB1]/45 via-[#FFE4EC]/60 to-[#E8C57B]/35 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
             <img
               src="./images/rose-bouquet.jpg"
               alt="Bó hoa hồng đỏ thắm tặng Cô Nguyễn Thị Phượng"
-              className="h-72 w-72 object-contain mix-blend-multiply sm:h-88 sm:w-88"
+              className="relative h-72 w-72 object-contain mix-blend-multiply drop-shadow-md sm:h-88 sm:w-88"
             />
           </button>
 
-          <p className="mt-1 font-serif text-2xl font-bold text-[#7A2E3A] sm:text-3xl">
+          <p className="mt-2 font-serif text-2xl font-bold text-[#7A2E3A] sm:text-3xl">
             Chạm vào bó hoa 🌹
           </p>
           <p className="mt-1.5 text-sm text-[#6D4C52]">
@@ -135,12 +140,15 @@ export default function SurpriseExperience({ onEnterMainSite }) {
 
       {/* STAGE 2: Envelope First -> Draw Heart -> Type Curved Arch Text */}
       {stage === 'envelope' && (
-        <div className="relative flex flex-col items-center justify-center p-4 text-center animate-fade-in-up">
-          <div className="relative flex h-[460px] w-[360px] items-center justify-center sm:h-[500px] sm:w-[480px]">
-            {/* Smooth Arch Text (raised cleanly above heart) + Self-Drawing Heart */}
+        <div className="relative z-10 flex flex-col items-center justify-center p-4 text-center animate-fade-in-up">
+          <div className="relative flex h-[470px] w-[360px] items-center justify-center sm:h-[510px] sm:w-[490px]">
+            {/* Warm Pulsing Heart Glow */}
+            <div className="pointer-events-none absolute inset-12 rounded-full bg-gradient-to-tr from-[#F48FB1]/35 via-[#FFF0F4]/60 to-[#E8C57B]/30 blur-3xl animate-pulse" />
+
+            {/* Smooth Arch Text + Self-Drawing Heart */}
             <svg
               viewBox="0 0 480 470"
-              className="pointer-events-none absolute inset-0 h-full w-full"
+              className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-sm"
               fill="none"
             >
               <defs>
@@ -155,14 +163,24 @@ export default function SurpriseExperience({ onEnterMainSite }) {
                 </textPath>
               </text>
               {showHeart && (
-                <path
-                  d="M240 438 C240 438 56 322 56 202 C56 134 112 96 172 96 C205 96 227 116 240 138 C253 116 275 96 308 96 C368 96 424 134 424 202 C424 322 240 438 240 438 Z"
-                  stroke="#E57A96"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  fill="rgba(255,253,249,0.5)"
-                  className="animate-draw-heart"
-                />
+                <>
+                  <path
+                    d="M240 438 C240 438 56 322 56 202 C56 134 112 96 172 96 C205 96 227 116 240 138 C253 116 275 96 308 96 C368 96 424 134 424 202 C424 322 240 438 240 438 Z"
+                    stroke="#E57A96"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    fill="rgba(255,253,249,0.68)"
+                    className="animate-draw-heart"
+                  />
+                  <path
+                    d="M240 422 C240 422 70 314 70 202 C70 144 120 110 172 110 C202 110 226 128 240 150 C254 128 278 110 308 110 C360 110 410 144 410 202 C410 314 240 422 240 422 Z"
+                    stroke="#E8C57B"
+                    strokeWidth="1.2"
+                    strokeDasharray="5 6"
+                    opacity="0.7"
+                    className="animate-draw-heart"
+                  />
+                </>
               )}
             </svg>
 
@@ -173,18 +191,18 @@ export default function SurpriseExperience({ onEnterMainSite }) {
               className="group relative z-10 mt-14 w-72 cursor-pointer transition-transform duration-300 hover:-translate-y-2 sm:w-80"
             >
               {/* Peeking Cream Letter Card */}
-              <div className="mx-auto -mb-10 w-[86%] rounded-t-xl border border-[#E8C57B]/60 bg-[#FFFDF9] px-4 pt-4 pb-12 shadow-md transition-transform duration-300 group-hover:-translate-y-3">
-                <span className="block text-[10px] font-semibold tracking-widest text-[#C85A32] uppercase">
-                  Thư Chúc Mừng • 12A2
-                </span>
+              <div className="mx-auto -mb-10 w-[86%] rounded-t-xl border border-[#E8C57B]/70 bg-gradient-to-b from-[#FFFDF9] to-[#FAF3E6] px-4 pt-4 pb-12 shadow-md transition-transform duration-300 group-hover:-translate-y-4">
+                <div className="flex items-center justify-center gap-1.5 text-[10px] font-semibold tracking-widest text-[#C85A32] uppercase">
+                  <Sparkles className="h-3 w-3 text-[#E8C57B]" />
+                  <span>Thư Chúc Mừng • 12A2</span>
+                </div>
                 <p className="mt-1 font-serif text-base font-bold text-[#7A2E3A]">
                   Kính gửi Cô Phượng!
                 </p>
               </div>
 
               {/* Envelope Pocket Body */}
-              <div className="relative overflow-hidden rounded-b-2xl rounded-t-md border border-[#D87A90]/60 bg-gradient-to-b from-[#F9C6D2] to-[#F4A9BC] px-5 pt-10 pb-6 shadow-2xl">
-                {/* Diagonal Envelope Flap Lines */}
+              <div className="relative overflow-hidden rounded-b-2xl rounded-t-md border border-[#D87A90]/70 bg-gradient-to-b from-[#F9C6D2] via-[#F5B0C2] to-[#EE97AE] px-5 pt-10 pb-6 shadow-2xl">
                 <svg
                   viewBox="0 0 320 120"
                   className="pointer-events-none absolute inset-x-0 top-0 h-20 w-full"
@@ -192,18 +210,21 @@ export default function SurpriseExperience({ onEnterMainSite }) {
                 >
                   <path
                     d="M0 0 L160 88 L320 0"
-                    fill="rgba(255,255,255,0.28)"
+                    fill="rgba(255,255,255,0.32)"
                     stroke="#D87A90"
                     strokeWidth="1.5"
                   />
                 </svg>
 
-                {/* Wax Heart Seal */}
-                <div className="relative z-10 mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#FAF6EE]/80 bg-[#C92A4A] text-white shadow-md">
-                  <Heart className="h-5 w-5 fill-current" />
+                {/* Wax Heart Seal with Pulse Ring */}
+                <div className="relative z-10 mx-auto mb-3 flex h-12 w-12 items-center justify-center">
+                  <span className="absolute inset-0 rounded-full bg-[#C92A4A]/40 animate-ping" />
+                  <span className="relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#FAF6EE]/90 bg-[#C92A4A] text-white shadow-md">
+                    <Heart className="h-5 w-5 fill-current" />
+                  </span>
                 </div>
 
-                <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF9] px-5 py-2 text-xs font-bold text-[#B82746] shadow-sm transition group-hover:bg-[#7A2E3A] group-hover:text-white">
+                <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF9] px-5 py-2 text-xs font-bold text-[#B82746] shadow-md transition group-hover:bg-[#7A2E3A] group-hover:text-white">
                   <MailOpen className="h-3.5 w-3.5" />
                   Mở thư ngay
                 </span>
