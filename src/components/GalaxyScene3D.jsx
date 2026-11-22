@@ -56,7 +56,7 @@ function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
 
 function createSphereWrapTexture(imageSrc) {
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
+  canvas.width = 1536;
   canvas.height = 512;
   const ctx = canvas.getContext('2d');
 
@@ -69,14 +69,27 @@ function createSphereWrapTexture(imageSrc) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.onload = () => {
-    // Tile 2x horizontally so Cô Phượng's portrait wraps cleanly around the entire sphere
-    const halfW = canvas.width / 2;
-    ctx.drawImage(img, 0, 0, halfW, canvas.height);
-    ctx.save();
-    ctx.translate(canvas.width, 0);
-    ctx.scale(-1, 1);
-    ctx.drawImage(img, 0, 0, halfW, canvas.height);
-    ctx.restore();
+    // Tile 3x around the equator with 1:1 aspect ratio so Cô Phượng's portrait is crisp and undistorted
+    const tileW = canvas.width / 3;
+    const tileH = canvas.height;
+    const imgRatio = img.width / img.height;
+    const boxRatio = tileW / tileH;
+    let sx = 0;
+    let sy = 0;
+    let sw = img.width;
+    let sh = img.height;
+
+    if (imgRatio > boxRatio) {
+      sw = img.height * boxRatio;
+      sx = (img.width - sw) / 2;
+    } else {
+      sh = img.width / boxRatio;
+      sy = 0; // keep top so face is centered nicely
+    }
+
+    for (let i = 0; i < 3; i++) {
+      ctx.drawImage(img, sx, sy, sw, sh, i * tileW, 0, tileW, tileH);
+    }
 
     texture.needsUpdate = true;
   };
@@ -232,10 +245,11 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
       createRoundedPhotoTexture(src, borderPalette[idx % borderPalette.length])
     );
 
-    const cardGeo = new THREE.PlaneGeometry(2.3, 2.85);
+    const cardGeo = new THREE.PlaneGeometry(2.2, 2.75);
     const photoGroup = new THREE.Group();
     const cardData = [];
-    const totalCards = 40;
+    const totalCards = 120;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < totalCards; i++) {
       const mat = new THREE.MeshBasicMaterial({
@@ -244,9 +258,10 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
         transparent: true,
       });
       const mesh = new THREE.Mesh(cardGeo, mat);
-      const orbitRadius = 9.5 + (i % 4) * 3.2;
-      const baseAngle = (i / totalCards) * Math.PI * 2;
-      const yOffset = ((i % 5) - 2) * 1.25;
+      const tNorm = i / totalCards;
+      const orbitRadius = 8.8 + Math.sqrt(tNorm) * 26;
+      const baseAngle = i * goldenAngle;
+      const yOffset = ((i % 7) - 3) * 1.1 + (Math.random() - 0.5) * 0.8;
 
       mesh.position.set(
         Math.cos(baseAngle) * orbitRadius,
@@ -254,7 +269,13 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
         Math.sin(baseAngle) * orbitRadius
       );
       photoGroup.add(mesh);
-      cardData.push({ mesh, orbitRadius, baseAngle, yOffset, speed: 0.13 + (i % 3) * 0.03 });
+      cardData.push({
+        mesh,
+        orbitRadius,
+        baseAngle,
+        yOffset,
+        speed: 0.09 + (1 - tNorm) * 0.08,
+      });
     }
     scene.add(photoGroup);
 
