@@ -11,12 +11,46 @@ const TYPEWRITER_LINES = [
   'Chúc mừng sinh nhật cô Phượng! Cảm ơn cô vì đã xuất hiện trong thanh xuân của chúng em. Sau này, dù mỗi người có đi về một phương trời khác nhau, chúng em vẫn mong cô luôn nhớ rằng đã từng có một tập thể 12A2 thương cô, quý cô và biết ơn cô rất nhiều!',
 ];
 
+const ARCH_TITLE = '🌹 Chúc Mừng Sinh Nhật Cô Nguyễn Thị Phượng 🌹';
+
 export default function SurpriseExperience({ onEnterMainSite }) {
   const [stage, setStage] = useState('bouquet'); // 'bouquet' | 'envelope' | 'letter' | 'galaxy'
   const [typedText, setTypedText] = useState('');
   const [typingDone, setTypingDone] = useState(false);
+  const [showHeart, setShowHeart] = useState(false);
+  const [archTyped, setArchTyped] = useState('');
 
   const fullLetter = TYPEWRITER_LINES.join('\n\n');
+
+  // Stage 2 choreography: Envelope first -> Draw Heart -> Type Arch Title
+  useEffect(() => {
+    if (stage !== 'envelope') {
+      setShowHeart(false);
+      setArchTyped('');
+      return;
+    }
+
+    const heartTimer = setTimeout(() => setShowHeart(true), 400);
+    let typeTimer;
+    const startTypingTimer = setTimeout(() => {
+      let i = 0;
+      typeTimer = setInterval(() => {
+        i += 1;
+        if (i >= ARCH_TITLE.length) {
+          setArchTyped(ARCH_TITLE);
+          clearInterval(typeTimer);
+        } else {
+          setArchTyped(ARCH_TITLE.slice(0, i));
+        }
+      }, 38);
+    }, 850);
+
+    return () => {
+      clearTimeout(heartTimer);
+      clearTimeout(startTypingTimer);
+      if (typeTimer) clearInterval(typeTimer);
+    };
+  }, [stage]);
 
   useEffect(() => {
     if (stage !== 'letter') return;
@@ -99,34 +133,37 @@ export default function SurpriseExperience({ onEnterMainSite }) {
         </div>
       )}
 
-      {/* STAGE 2: Realistic Folded Envelope + Smooth Curved Arch Text */}
+      {/* STAGE 2: Envelope First -> Draw Heart -> Type Curved Arch Text */}
       {stage === 'envelope' && (
         <div className="relative flex flex-col items-center justify-center p-4 text-center animate-fade-in-up">
-          <div className="relative flex h-[430px] w-[350px] items-center justify-center sm:h-[470px] sm:w-[460px]">
-            {/* Smooth Arch Text + Heart Frame */}
+          <div className="relative flex h-[460px] w-[360px] items-center justify-center sm:h-[500px] sm:w-[480px]">
+            {/* Smooth Arch Text (raised cleanly above heart) + Self-Drawing Heart */}
             <svg
-              viewBox="0 0 460 440"
+              viewBox="0 0 480 470"
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
               <defs>
                 <path
                   id="smoothArchText"
-                  d="M 48 165 A 192 145 0 0 1 412 165"
+                  d="M 40 168 A 208 158 0 0 1 440 168"
                 />
               </defs>
               <text className="fill-[#B82746] font-serif text-[15px] font-bold tracking-[0.06em]">
                 <textPath href="#smoothArchText" startOffset="50%" textAnchor="middle">
-                  🌹 Chúc Mừng Sinh Nhật Cô Nguyễn Thị Phượng 🌹
+                  {archTyped}
                 </textPath>
               </text>
-              <path
-                d="M230 412 C230 412 52 302 52 184 C52 118 106 82 164 82 C196 82 218 102 230 124 C242 102 264 82 296 82 C354 82 408 118 408 184 C408 302 230 412 230 412 Z"
-                stroke="#E57A96"
-                strokeWidth="2.5"
-                strokeDasharray="7 7"
-                fill="rgba(255,253,249,0.5)"
-              />
+              {showHeart && (
+                <path
+                  d="M240 438 C240 438 56 322 56 202 C56 134 112 96 172 96 C205 96 227 116 240 138 C253 116 275 96 308 96 C368 96 424 134 424 202 C424 322 240 438 240 438 Z"
+                  stroke="#E57A96"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  fill="rgba(255,253,249,0.5)"
+                  className="animate-draw-heart"
+                />
+              )}
             </svg>
 
             {/* Realistic Folded Envelope */}
