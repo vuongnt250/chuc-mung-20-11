@@ -4,13 +4,11 @@ import { ArrowRight, Heart, MailOpen, Sparkles, X } from 'lucide-react';
 import GalaxyScene3D from './GalaxyScene3D';
 
 const TYPEWRITER_LINES = [
-  '🌷 CHÚC MỪNG SINH NHẬT CÔ NGUYỄN THỊ PHƯỢNG – NGƯỜI CÔ ĐẶC BIỆT CỦA 12A2 💗',
   'Cả một đời tận tụy với những chuyến đò, cô đã dành biết bao tâm huyết, yêu thương và sự kiên nhẫn để dìu dắt từng thế hệ học trò đến bến bờ tri thức. Cô Phượng ơi, đồng hành cùng một tập thể 12A2 đôi khi nghịch ngợm, bướng bỉnh, lắm trò và chẳng ít lần khiến cô phải đau đầu, chắc hẳn cô cũng đã có những lúc mệt mỏi lắm phải không ạ?',
   'Có lẽ chúng em chưa đủ trưởng thành để hiểu hết những vất vả phía sau công việc của cô. Chưa hiểu hết những lo lắng, những lần nhắc nhở, những lời trách mắng tưởng chừng nghiêm khắc nhưng lại chứa đựng biết bao yêu thương. Cảm ơn cô vì đã luôn kiên nhẫn, bao dung và đồng hành cùng chúng em trong những năm tháng thanh xuân đáng nhớ nhất. Dẫu 12A2 không phải là một tập thể hoàn hảo, nhưng thật may mắn vì trên hành trình ấy, chúng em có cô – một người giáo viên chủ nhiệm luôn dành cho học trò sự quan tâm chân thành.',
   'Nhân ngày sinh nhật cô Nguyễn Thị Phượng, Gái Xinh 12A2 xin gửi đến cô những lời chúc tốt đẹp và chân thành nhất. Chúc cô tuổi mới luôn mạnh khỏe, bình an, hạnh phúc, nhan sắc ngày càng thăng hạng, tiền tài rủng rỉnh, niềm vui luôn ngập tràn và mọi điều mong ước đều trở thành hiện thực. Mong cô sẽ luôn giữ được nụ cười rạng rỡ, sự trẻ trung và nhiệt huyết với nghề. Chúc những ngày tháng phía trước của cô không chỉ có phấn trắng, bảng đen và những trang giáo án mà còn có thật nhiều niềm vui, yêu thương và những khoảnh khắc bình yên.',
   'Cô ơi, chúng em không có món quà nào quá đắt tiền, cũng chẳng có điều gì lớn lao để đền đáp những tình cảm cô đã dành cho mình. Chúng em chỉ có một tập thể học trò đôi khi hơi ồn ào, một chút tinh nghịch và thật nhiều tình cảm chân thành muốn gửi đến cô. Mong rằng cô sẽ luôn tự hào vì đã từng có một 12A2 trong hành trình làm nghề của mình.',
   'Chúc mừng sinh nhật cô Phượng! Cảm ơn cô vì đã xuất hiện trong thanh xuân của chúng em. Sau này, dù mỗi người có đi về một phương trời khác nhau, chúng em vẫn mong cô luôn nhớ rằng đã từng có một tập thể 12A2 thương cô, quý cô và biết ơn cô rất nhiều!',
-  '💗 Thương chúc cô một đời bình an, vạn điều như ý. Từ Gái Xinh 12A2 với tất cả yêu thương! 💗',
 ];
 
 export default function SurpriseExperience({ onEnterMainSite }) {
@@ -27,7 +25,7 @@ export default function SurpriseExperience({ onEnterMainSite }) {
 
     let index = 0;
     const timer = setInterval(() => {
-      index += 2;
+      index += 12;
       if (index >= fullLetter.length) {
         setTypedText(fullLetter);
         setTypingDone(true);
@@ -35,15 +33,15 @@ export default function SurpriseExperience({ onEnterMainSite }) {
       } else {
         setTypedText(fullLetter.slice(0, index));
       }
-    }, 24);
+    }, 16);
 
     return () => clearInterval(timer);
   }, [stage, fullLetter]);
 
   const handleOpenBouquet = () => {
     confetti({
-      particleCount: 45,
-      spread: 60,
+      particleCount: 55,
+      spread: 65,
       origin: { y: 0.6 },
       colors: ['#E94E77', '#F7B2C4', '#E8C57B', '#FAF6EE'],
     });
@@ -60,7 +58,7 @@ export default function SurpriseExperience({ onEnterMainSite }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-gradient-to-br from-[#FDECEF] via-[#FAF6EE] to-[#F9E1E5] p-4">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-[#FDECEF] p-4">
       {/* Skip / Enter Main Site button */}
       <button
         type="button"
@@ -71,10 +69,10 @@ export default function SurpriseExperience({ onEnterMainSite }) {
         <ArrowRight className="h-3.5 w-3.5" />
       </button>
 
-      {/* STAGE 1: Interactive Rose Bouquet */}
+      {/* STAGE 1: Realistic Rose Bouquet */}
       {stage === 'bouquet' && (
         <div className="flex flex-col items-center text-center animate-fade-in-up">
-          <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#C85A32]/25 bg-[#FFFDF9]/80 px-3.5 py-1 text-xs font-semibold text-[#C85A32]">
+          <span className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#C85A32]/25 bg-[#FFFDF9]/85 px-4 py-1.5 text-xs font-semibold text-[#C85A32] shadow-xs">
             <Sparkles className="h-3.5 w-3.5" />
             Món Quà Đặc Biệt Từ 12A2
           </span>
@@ -82,106 +80,95 @@ export default function SurpriseExperience({ onEnterMainSite }) {
           <button
             type="button"
             onClick={handleOpenBouquet}
-            className="group relative my-4 cursor-pointer rounded-3xl p-4 transition-transform duration-300 hover:scale-105 active:scale-95"
-            aria-label="Chạm vào bó hoa để mở quà 20/11"
+            className="group relative my-2 cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+            aria-label="Chạm vào bó hoa để mở quà"
           >
-            {/* Illustrated Rose Bouquet SVG */}
-            <svg
-              viewBox="0 0 240 260"
-              className="h-60 w-56 drop-shadow-xl sm:h-72 sm:w-64"
-              fill="none"
-            >
-              {/* Pink Wrapping Paper */}
-              <path
-                d="M48 110 L120 240 L192 110 C165 92 75 92 48 110 Z"
-                fill="#F7B2C4"
-                stroke="#D46A84"
-                strokeWidth="3"
-              />
-              <path
-                d="M72 105 L120 240 L168 105"
-                fill="#FCE1E8"
-                opacity="0.7"
-              />
-              {/* Leaves */}
-              <ellipse cx="75" cy="95" rx="22" ry="11" transform="rotate(-30 75 95)" fill="#3A7D56" />
-              <ellipse cx="165" cy="95" rx="22" ry="11" transform="rotate(30 165 95)" fill="#3A7D56" />
-              <ellipse cx="120" cy="70" rx="18" ry="12" fill="#2D6A4F" />
-              {/* Roses */}
-              <circle cx="92" cy="94" r="24" fill="#D9385A" />
-              <circle cx="92" cy="94" r="14" fill="#F0627E" />
-              <circle cx="148" cy="94" r="24" fill="#C83250" />
-              <circle cx="148" cy="94" r="14" fill="#EB5A77" />
-              <circle cx="120" cy="76" r="26" fill="#E6395B" />
-              <circle cx="120" cy="76" r="15" fill="#FF758F" />
-              <circle cx="120" cy="112" r="22" fill="#C92A4A" />
-              <circle cx="120" cy="112" r="12" fill="#F25C79" />
-              {/* Ribbon */}
-              <path
-                d="M95 186 Q120 198 145 186 L138 202 Q120 212 102 202 Z"
-                fill="#C85A32"
-              />
-              <circle cx="120" cy="194" r="8" fill="#E8C57B" />
-            </svg>
+            <img
+              src="./images/rose-bouquet.jpg"
+              alt="Bó hoa hồng đỏ thắm tặng Cô Nguyễn Thị Phượng"
+              className="h-72 w-72 object-contain mix-blend-multiply sm:h-88 sm:w-88"
+            />
           </button>
 
-          <p className="mt-2 font-serif text-2xl font-bold text-[#7A2E3A] sm:text-3xl">
+          <p className="mt-1 font-serif text-2xl font-bold text-[#7A2E3A] sm:text-3xl">
             Chạm vào bó hoa 🌹
           </p>
           <p className="mt-1.5 text-sm text-[#6D4C52]">
-            Gái xinh 12A2 có điều muốn gửi đến Cô nhân ngày 20/11
+            Gái Xinh 12A2 có điều muốn gửi đến Cô Nguyễn Thị Phượng
           </p>
         </div>
       )}
 
-      {/* STAGE 2: Heart-Framed Envelope */}
+      {/* STAGE 2: Realistic Folded Envelope + Smooth Curved Arch Text */}
       {stage === 'envelope' && (
-        <div className="relative flex flex-col items-center justify-center p-6 text-center animate-fade-in-up">
-          {/* Dotted Heart Frame & Curved Text */}
-          <div className="relative flex h-[370px] w-[340px] items-center justify-center sm:h-[430px] sm:w-[420px]">
+        <div className="relative flex flex-col items-center justify-center p-4 text-center animate-fade-in-up">
+          <div className="relative flex h-[430px] w-[350px] items-center justify-center sm:h-[470px] sm:w-[460px]">
+            {/* Smooth Arch Text + Heart Frame */}
             <svg
-              viewBox="0 0 400 380"
+              viewBox="0 0 460 440"
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
               <defs>
                 <path
-                  id="heartCurveText"
-                  d="M 55 150 C 55 55, 175 40, 200 105 C 225 40, 345 55, 345 150"
+                  id="smoothArchText"
+                  d="M 48 165 A 192 145 0 0 1 412 165"
                 />
               </defs>
-              <path
-                d="M200 352 C200 352 38 248 38 138 C38 72 92 36 146 36 C176 36 194 54 200 72 C206 54 224 36 254 36 C308 36 362 72 362 138 C362 248 200 352 200 352 Z"
-                stroke="#E57A96"
-                strokeWidth="3"
-                strokeDasharray="7 7"
-                fill="rgba(255,253,249,0.55)"
-              />
-              <text className="fill-[#C93B5B] font-serif text-[13px] font-semibold tracking-wider">
-                <textPath href="#heartCurveText" startOffset="50%" textAnchor="middle">
+              <text className="fill-[#B82746] font-serif text-[15px] font-bold tracking-[0.06em]">
+                <textPath href="#smoothArchText" startOffset="50%" textAnchor="middle">
                   🌹 Chúc Mừng Sinh Nhật Cô Nguyễn Thị Phượng 🌹
                 </textPath>
               </text>
+              <path
+                d="M230 412 C230 412 52 302 52 184 C52 118 106 82 164 82 C196 82 218 102 230 124 C242 102 264 82 296 82 C354 82 408 118 408 184 C408 302 230 412 230 412 Z"
+                stroke="#E57A96"
+                strokeWidth="2.5"
+                strokeDasharray="7 7"
+                fill="rgba(255,253,249,0.5)"
+              />
             </svg>
 
-            {/* Interactive Envelope Card */}
+            {/* Realistic Folded Envelope */}
             <button
               type="button"
               onClick={() => setStage('letter')}
-              className="group relative z-10 mt-8 w-64 cursor-pointer rounded-2xl border-2 border-[#E57A96] bg-[#FFFDF9] p-5 shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl sm:w-72"
+              className="group relative z-10 mt-14 w-72 cursor-pointer transition-transform duration-300 hover:-translate-y-2 sm:w-80"
             >
-              <div className="rounded-xl border border-dashed border-[#E57A96]/60 bg-[#FAF6EE] px-4 py-5">
-                <div className="mb-2 flex justify-center gap-1.5 text-[#D9385A]">
-                  <Heart className="h-3.5 w-3.5 fill-current" />
-                  <Heart className="h-5 w-5 fill-current" />
-                  <Heart className="h-3.5 w-3.5 fill-current" />
-                </div>
-                <p className="font-serif text-lg font-bold text-[#7A2E3A]">
-                  Gửi Cô Phượng 12A2!
+              {/* Peeking Cream Letter Card */}
+              <div className="mx-auto -mb-10 w-[86%] rounded-t-xl border border-[#E8C57B]/60 bg-[#FFFDF9] px-4 pt-4 pb-12 shadow-md transition-transform duration-300 group-hover:-translate-y-3">
+                <span className="block text-[10px] font-semibold tracking-widest text-[#C85A32] uppercase">
+                  Thư Chúc Mừng • 12A2
+                </span>
+                <p className="mt-1 font-serif text-base font-bold text-[#7A2E3A]">
+                  Kính gửi Cô Phượng!
                 </p>
-                <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#D9385A] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition group-hover:bg-[#B82746]">
+              </div>
+
+              {/* Envelope Pocket Body */}
+              <div className="relative overflow-hidden rounded-b-2xl rounded-t-md border border-[#D87A90]/60 bg-gradient-to-b from-[#F9C6D2] to-[#F4A9BC] px-5 pt-10 pb-6 shadow-2xl">
+                {/* Diagonal Envelope Flap Lines */}
+                <svg
+                  viewBox="0 0 320 120"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-20 w-full"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M0 0 L160 88 L320 0"
+                    fill="rgba(255,255,255,0.28)"
+                    stroke="#D87A90"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+
+                {/* Wax Heart Seal */}
+                <div className="relative z-10 mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#FAF6EE]/80 bg-[#C92A4A] text-white shadow-md">
+                  <Heart className="h-5 w-5 fill-current" />
+                </div>
+
+                <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF9] px-5 py-2 text-xs font-bold text-[#B82746] shadow-sm transition group-hover:bg-[#7A2E3A] group-hover:text-white">
                   <MailOpen className="h-3.5 w-3.5" />
-                  Mở thư
+                  Mở thư ngay
                 </span>
               </div>
             </button>
@@ -189,74 +176,79 @@ export default function SurpriseExperience({ onEnterMainSite }) {
         </div>
       )}
 
-      {/* STAGE 3: Typewriter Letter Modal */}
+      {/* STAGE 3: Wide Two-Column Letter Spread (Full Visibility Without Scrolling) */}
       {stage === 'letter' && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#1A0D12]/65 p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-xl rotate-[-0.8deg] rounded-3xl border-2 border-[#F2A6B8] bg-[#FFFDF9] p-6 shadow-2xl sm:p-9 animate-fade-in-up">
-            <div className="pointer-events-none absolute inset-3 rounded-2xl border border-dashed border-[#E57A96]/55" />
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#1A0D12]/70 p-3 backdrop-blur-sm sm:p-6">
+          <div className="relative w-full max-w-5xl rounded-3xl border-2 border-[#F2A6B8] bg-[#FFFDF9] p-5 shadow-2xl sm:p-8 animate-fade-in-up">
+            <div className="pointer-events-none absolute inset-2.5 rounded-2xl border border-dashed border-[#E57A96]/45" />
 
             <button
               type="button"
               onClick={() => setStage('galaxy')}
               aria-label="Đóng thư và mở không gian 3D"
-              className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[#FDECEF] text-[#8E354A] transition hover:bg-[#D9385A] hover:text-white"
+              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#FDECEF] text-[#8E354A] transition hover:bg-[#D9385A] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative z-10">
-              <div className="mb-4 flex items-center gap-3">
-                <img
-                  src="./images/co-phuong-sinh-nhat.jpg"
-                  alt="Cô Nguyễn Thị Phượng"
-                  className="h-14 w-14 rounded-2xl border-2 border-[#F2A6B8] object-cover object-top shadow-sm"
-                />
-                <div>
-                  <div className="flex items-center gap-1.5 text-[#D9385A]">
-                    <Heart className="h-3.5 w-3.5 fill-current" />
-                    <span className="text-[11px] font-semibold tracking-widest uppercase">
-                      Sinh Nhật Cô Phượng • 12A2
-                    </span>
-                  </div>
-                  <p className="font-serif text-base font-bold text-[#7A2E3A]">
-                    Cô Nguyễn Thị Phượng
-                  </p>
+            <div className="relative z-10 grid gap-6 md:grid-cols-12 md:items-center">
+              {/* Left Column: Portrait & Title */}
+              <div className="flex flex-col items-center text-center md:col-span-4 md:border-r md:border-[#E57A96]/25 md:pr-6">
+                <div className="overflow-hidden rounded-2xl border-2 border-[#F2A6B8] bg-[#FAF6EE] p-1.5 shadow-md">
+                  <img
+                    src="./images/co-phuong-sinh-nhat.jpg"
+                    alt="Cô Nguyễn Thị Phượng"
+                    className="h-44 w-44 rounded-xl object-cover object-top sm:h-52 sm:w-52"
+                  />
                 </div>
-              </div>
 
-              <div className="max-h-[48vh] overflow-y-auto pr-2 whitespace-pre-line font-sans text-sm leading-relaxed text-[#332B2E] sm:text-base">
-                {typedText}
-                {!typingDone && (
-                  <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-[#D9385A]" />
-                )}
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E57A96]/25 pt-4">
-                {!typingDone ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTypedText(fullLetter);
-                      setTypingDone(true);
-                    }}
-                    className="text-xs font-semibold text-[#8E354A] underline"
-                  >
-                    Hiện toàn bộ thư
-                  </button>
-                ) : (
-                  <span className="font-script text-xl font-bold text-[#C85A32]">
-                    Gái xinh 12A2 gửi cô!
-                  </span>
-                )}
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-widest text-[#D9385A] uppercase">
+                  <Heart className="h-3.5 w-3.5 fill-current" />
+                  Chúc Mừng Sinh Nhật • 12A2
+                </span>
+                <h2 className="mt-1 font-serif text-xl font-bold text-[#7A2E3A] sm:text-2xl">
+                  Cô Nguyễn Thị Phượng
+                </h2>
+                <p className="mt-1 font-script text-xl font-bold text-[#C85A32]">
+                  Người cô đặc biệt của 12A2
+                </p>
 
                 <button
                   type="button"
                   onClick={() => setStage('galaxy')}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C85A32] to-[#D9385A] px-5 py-2.5 text-xs font-semibold text-white shadow-md transition hover:scale-[1.02]"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C85A32] to-[#D9385A] px-5 py-2.5 text-xs font-semibold text-white shadow-md transition hover:scale-[1.02]"
                 >
                   <Sparkles className="h-4 w-4 text-[#E8C57B]" />
                   Mở Ngân Hà Kỷ Niệm 3D
                 </button>
+              </div>
+
+              {/* Right Column: Full Letter Without Scrolling */}
+              <div className="md:col-span-8">
+                <div className="max-h-[68vh] overflow-y-auto md:max-h-none md:overflow-visible whitespace-pre-line font-sans text-[13px] leading-[1.62] text-[#2F282B] sm:text-[13.8px]">
+                  {typedText}
+                  {!typingDone && (
+                    <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-[#D9385A]" />
+                  )}
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E57A96]/25 pt-3">
+                  <span className="font-script text-lg font-bold text-[#7A2E3A] sm:text-xl">
+                    💗 Thương chúc cô một đời bình an, vạn điều như ý — Gái Xinh 12A2!
+                  </span>
+                  {!typingDone && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTypedText(fullLetter);
+                        setTypingDone(true);
+                      }}
+                      className="text-xs font-semibold text-[#8E354A] underline"
+                    >
+                      Hiện toàn bộ ngay
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
