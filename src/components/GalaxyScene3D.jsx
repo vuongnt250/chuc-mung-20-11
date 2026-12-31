@@ -128,6 +128,16 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
   const mountRef = useRef(null);
   const zoomTargetRef = useRef(26);
   const [videoOpen, setVideoOpen] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPhoto(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedPhoto]);
 
   const adjustZoom = (delta) => {
     zoomTargetRef.current = Math.max(9, Math.min(58, zoomTargetRef.current + delta));
@@ -233,12 +243,12 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const galaxyPoints = new THREE.Points(starGeo, starMat);
     scene.add(galaxyPoints);
 
-    // Orbiting 3D Photo Cards (Cô Phượng & 31 ảnh kỷ niệm 12A2)
+    // Orbiting 3D Photo Cards (Cô Phượng & 56 ảnh kỷ niệm 12A2)
     const galaxyPhotos = [
       rootAsset('images/co-phuong-sinh-nhat.jpg'),
       rootAsset('images/co-giao-12a2.jpg'),
       rootAsset('images/logo-12a2.jpg'),
-      ...Array.from({ length: 31 }, (_, idx) => {
+      ...Array.from({ length: 56 }, (_, idx) => {
         const num = String(idx + 1).padStart(2, '0');
         return rootAsset(`images/galaxy/mem-${num}.jpg`);
       }),
@@ -255,12 +265,14 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < totalCards; i++) {
+      const photoSrc = galaxyPhotos[i % galaxyPhotos.length];
       const mat = new THREE.MeshBasicMaterial({
         map: cardTextures[i % cardTextures.length],
         side: THREE.DoubleSide,
         transparent: true,
       });
       const mesh = new THREE.Mesh(cardGeo, mat);
+      mesh.userData = { photoSrc };
       const tNorm = i / totalCards;
       const orbitRadius = 8.8 + Math.sqrt(tNorm) * 26;
       const baseAngle = i * goldenAngle;
@@ -282,8 +294,12 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     }
     scene.add(photoGroup);
 
-    // Pointer drag + wheel + pinch-to-zoom interaction
+    // Pointer drag + click-to-zoom + wheel + pinch-to-zoom interaction
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
     let isDragging = false;
+    let downX = 0;
+    let downY = 0;
     let prevX = 0;
     let prevY = 0;
     let targetRotY = 0;
@@ -293,6 +309,8 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
 
     const onPointerDown = (e) => {
       isDragging = true;
+      downX = e.clientX;
+      downY = e.clientY;
       prevX = e.clientX;
       prevY = e.clientY;
     };
@@ -303,8 +321,21 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
       prevX = e.clientX;
       prevY = e.clientY;
     };
-    const onPointerUp = () => {
+    const onPointerUp = (e) => {
+      if (!isDragging) return;
       isDragging = false;
+
+      // Detect clean tap/click (not drag) to enlarge clicked photo
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
+        const rect = dom.getBoundingClientRect();
+        pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNdc, camera);
+        const hits = raycaster.intersectObjects(photoGroup.children, false);
+        if (hits.length > 0 && hits[0].object.userData?.photoSrc) {
+          setSelectedPhoto(hits[0].object.userData.photoSrc);
+        }
+      }
     };
     const onWheel = (e) => {
       e.preventDefault();
@@ -428,6 +459,28 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
       </div>
 
       <VideoMemoryModal isOpen={videoOpen} onClose={() => setVideoOpen(false)} />
+
+      {/* Enlarged Photo Lightbox (galaxy keeps spinning behind) */}
+      {selectedPhoto && (
+        <div
+          onClick={() => setSelectedPhoto(null)}
+          className="fixed inset-0 z-[60] flex cursor-zoom-out items-center justify-center bg-[#070510]/35 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Ảnh kỷ niệm phóng to"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[85vh] max-w-[90vw] cursor-default overflow-hidden rounded-2xl border-2 border-[#E8C57B]/75 bg-[#120F1C]/90 p-2 shadow-[0_24px_80px_rgba(0,0,0,0.75)] animate-fade-in-up"
+          >
+            <img
+              src={selectedPhoto}
+              alt="Ảnh kỷ niệm 12A2 phóng to"
+              className="max-h-[78vh] max-w-[85vw] rounded-xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
