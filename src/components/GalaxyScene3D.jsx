@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { ArrowLeft, Film, Home } from 'lucide-react';
+import { ArrowLeft, Film, Home, Volume2, VolumeX } from 'lucide-react';
 import VideoMemoryModal from './VideoMemoryModal';
 import { rootAsset } from '../utils/assetPath';
+import { createBirthdayMusicPlayer } from '../utils/birthdayMusic';
 
 function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
   const canvas = document.createElement('canvas');
@@ -127,8 +128,35 @@ function createOrbitalTextTexture() {
 export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
   const mountRef = useRef(null);
   const zoomTargetRef = useRef(26);
+  const musicPlayerRef = useRef(null);
   const [videoOpen, setVideoOpen] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [musicPlaying, setMusicPlaying] = useState(true);
+
+  useEffect(() => {
+    const player = createBirthdayMusicPlayer(rootAsset('audio/chuc-mung-sinh-nhat.mp3'));
+    musicPlayerRef.current = player;
+    player.start();
+
+    const unlockAudio = () => player.resumeIfNeeded();
+    window.addEventListener('pointerdown', unlockAudio);
+
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudio);
+      player.dispose();
+      musicPlayerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const player = musicPlayerRef.current;
+    if (!player) return;
+    if (musicPlaying && !videoOpen) {
+      player.start();
+    } else {
+      player.pause();
+    }
+  }, [musicPlaying, videoOpen]);
 
   useEffect(() => {
     if (!selectedPhoto) return;
@@ -433,33 +461,81 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
       <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
       {/* Top Overlay Controls */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 flex items-center justify-between p-4 sm:p-6">
+      <div className="pointer-events-none fixed inset-x-0 top-0 flex flex-wrap items-center justify-between gap-2 p-3 sm:p-5">
         <button
           type="button"
           onClick={onBackToLetter}
-          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#FAF6EE]/20 bg-[#12281D]/70 px-4 py-2 text-xs font-semibold text-[#FAF6EE] backdrop-blur-md transition hover:bg-[#1B3B2B]"
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#FAF6EE]/20 bg-[#12281D]/75 px-3.5 py-2 text-xs font-semibold text-[#FAF6EE] backdrop-blur-md transition hover:bg-[#1B3B2B]"
         >
           <ArrowLeft className="h-4 w-4 text-[#E8C57B]" />
-          Đọc lại thư 12A2
+          <span className="hidden sm:inline">Đọc lại thư 12A2</span>
+          <span className="sm:hidden">Thư</span>
         </button>
+
+        {/* Top MV Music Player Pill (MV Cover + Mute/Unmute Toggle) */}
+        <div className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#E8C57B]/40 bg-[#120F1C]/80 py-1.5 pr-2 pl-1.5 shadow-lg backdrop-blur-md">
+          <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#E8C57B]/70">
+            <img
+              src={rootAsset('images/co-phuong-sinh-nhat.jpg')}
+              alt="Ảnh MV Chúc Mừng Sinh Nhật"
+              className={`h-full w-full object-cover object-top ${
+                musicPlaying && !videoOpen ? 'animate-[spin_8s_linear_infinite]' : ''
+              }`}
+            />
+          </div>
+
+          <div className="hidden leading-tight sm:block">
+            <p className="text-[11px] font-semibold text-[#FAF6EE]">
+              Chúc Mừng Sinh Nhật
+            </p>
+            <p className="text-[10px] text-[#E8C57B]">
+              {musicPlaying && !videoOpen ? '♪ Đang phát nhạc MV' : 'Đã tạm dừng nhạc'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMusicPlaying((prev) => !prev)}
+            aria-label={musicPlaying ? 'Tắt nhạc chúc mừng sinh nhật' : 'Bật nhạc chúc mừng sinh nhật'}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              musicPlaying
+                ? 'bg-[#E8C57B] text-[#120F1C] hover:bg-[#f2d493]'
+                : 'bg-[#FAF6EE]/15 text-[#FAF6EE] hover:bg-[#FAF6EE]/25'
+            }`}
+          >
+            {musicPlaying ? (
+              <>
+                <Volume2 className="h-3.5 w-3.5" />
+                <span>Tắt nhạc</span>
+              </>
+            ) : (
+              <>
+                <VolumeX className="h-3.5 w-3.5" />
+                <span>Bật nhạc</span>
+              </>
+            )}
+          </button>
+        </div>
 
         <div className="pointer-events-auto flex items-center gap-2">
           <button
             type="button"
             onClick={() => setVideoOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-[#E8C57B]/40 bg-[#1B3B2B]/85 px-4 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg backdrop-blur-md transition hover:bg-[#254E39]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E8C57B]/40 bg-[#1B3B2B]/85 px-3.5 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg backdrop-blur-md transition hover:bg-[#254E39]"
           >
             <Film className="h-4 w-4 text-[#E8C57B]" />
-            Xem Video Kỷ Niệm
+            <span className="hidden md:inline">Xem Video Kỷ Niệm</span>
+            <span className="md:hidden">Video</span>
           </button>
 
           <button
             type="button"
             onClick={onEnterMainSite}
-            className="inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-4 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg transition hover:bg-[#B24B26]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#C85A32] px-3.5 py-2 text-xs font-semibold text-[#FAF6EE] shadow-lg transition hover:bg-[#B24B26]"
           >
             <Home className="h-4 w-4" />
-            Vào Trang Lưu Bút 20/11
+            <span className="hidden md:inline">Vào Trang Lưu Bút 20/11</span>
+            <span className="md:hidden">20/11</span>
           </button>
         </div>
       </div>
