@@ -486,7 +486,7 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
 
           <div className="hidden leading-tight sm:block">
             <p className="text-[11px] font-semibold text-[#FAF6EE]">
-              Chúc Mừng Sinh Nhật
+              Khúc Hát Mừng Sinh Nhật
             </p>
             <p className="text-[10px] text-[#E8C57B]">
               {musicPlaying && !videoOpen ? '♪ Đang phát nhạc MV' : 'Đã tạm dừng nhạc'}
