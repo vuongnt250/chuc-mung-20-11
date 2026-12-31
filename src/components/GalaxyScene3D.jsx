@@ -243,12 +243,12 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const galaxyPoints = new THREE.Points(starGeo, starMat);
     scene.add(galaxyPoints);
 
-    // Orbiting 3D Photo Cards (Cô Phượng & 56 ảnh kỷ niệm 12A2)
+    // Orbiting 3D Photo Cards (Cô Phượng & 55 ảnh kỷ niệm 12A2)
     const galaxyPhotos = [
       rootAsset('images/co-phuong-sinh-nhat.jpg'),
       rootAsset('images/co-giao-12a2.jpg'),
       rootAsset('images/logo-12a2.jpg'),
-      ...Array.from({ length: 56 }, (_, idx) => {
+      ...Array.from({ length: 55 }, (_, idx) => {
         const num = String(idx + 1).padStart(2, '0');
         return rootAsset(`images/galaxy/mem-${num}.jpg`);
       }),
