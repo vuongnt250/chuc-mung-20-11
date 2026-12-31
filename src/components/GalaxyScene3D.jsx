@@ -261,21 +261,27 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     const cardGeo = new THREE.PlaneGeometry(2.2, 2.75);
     const photoGroup = new THREE.Group();
     const cardData = [];
-    const totalCards = 120;
+    const uniqueCount = cardTextures.length;
+    const totalCards = uniqueCount * 2; // 2 copies per photo, placed on opposite sides
     const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < totalCards; i++) {
-      const photoSrc = galaxyPhotos[i % galaxyPhotos.length];
+      const pass = Math.floor(i / uniqueCount);
+      const photoIdx = i % uniqueCount;
+      const photoSrc = galaxyPhotos[photoIdx];
       const mat = new THREE.MeshBasicMaterial({
-        map: cardTextures[i % cardTextures.length],
+        map: cardTextures[photoIdx],
         side: THREE.DoubleSide,
         transparent: true,
       });
       const mesh = new THREE.Mesh(cardGeo, mat);
       mesh.userData = { photoSrc };
-      const tNorm = i / totalCards;
+      const tNorm =
+        pass === 0
+          ? photoIdx / uniqueCount
+          : (uniqueCount - 1 - photoIdx) / uniqueCount;
       const orbitRadius = 8.8 + Math.sqrt(tNorm) * 26;
-      const baseAngle = i * goldenAngle;
+      const baseAngle = photoIdx * goldenAngle + pass * Math.PI;
       const yOffset = ((i % 7) - 3) * 1.1 + (Math.random() - 0.5) * 0.8;
 
       mesh.position.set(
