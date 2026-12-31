@@ -23,7 +23,7 @@ const TEACHERS_DAY_PARAGRAPHS = [
 ];
 
 export default function SpecialLetterSection() {
-  const [activeTab, setActiveTab] = useState('birthday'); // 'birthday' | '20-11'
+  const [activeTab, setActiveTab] = useState('20-11'); // '20-11' | 'birthday'
   const [hearts, setHearts] = useState(122);
   const [sent, setSent] = useState(() => getLetterSentStatus());
 

@@ -1,4 +1,4 @@
-import { BookOpen, Heart } from 'lucide-react';
+import { BookOpen, Heart, Sparkles } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -16,11 +16,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="inline-flex items-center gap-1.5 text-xs text-[#D3DDD6]">
-          Thiết kế với lòng biết ơn sâu sắc
-          <Heart className="h-3.5 w-3.5 fill-[#C85A32] text-[#C85A32]" />
-          20/11
-        </p>
+        <div className="flex flex-col items-center gap-2 sm:items-end">
+          <a
+            href="./2/"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E8C57B]/35 bg-[#FAF6EE]/10 px-3.5 py-1.5 text-xs font-medium text-[#E8C57B] transition hover:bg-[#FAF6EE]/20"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            Mẫu Quà 3D (/2)
+          </a>
+          <p className="inline-flex items-center gap-1.5 text-xs text-[#D3DDD6]">
+            Thiết kế với lòng biết ơn sâu sắc
+            <Heart className="h-3.5 w-3.5 fill-[#C85A32] text-[#C85A32]" />
+            20/11
+          </p>
+        </div>
       </div>
     </footer>
   );

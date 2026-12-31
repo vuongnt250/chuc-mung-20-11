@@ -96,9 +96,9 @@ export default function HeroSection({ onOpenStudio }) {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:py-20 lg:gap-12 lg:px-8 lg:py-24">
         {/* Left Editorial Column */}
-        <div className="lg:col-span-7 animate-fade-in-up">
+        <div className="md:col-span-7 animate-fade-in-up">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#C85A32]/25 bg-[#C85A32]/8 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#C85A32]">
             <CalendarHeart className="h-3.5 w-3.5" />
             <span>{status.label}</span>
@@ -163,7 +163,7 @@ export default function HeroSection({ onOpenStudio }) {
         </div>
 
         {/* Right Editorial Chalkboard Preview */}
-        <div className="lg:col-span-5">
+        <div className="md:col-span-5">
           <div className="relative mx-auto max-w-md animate-float-slow">
             {/* Decorative Gold Accent Frame */}
             <div className="absolute -inset-3 rounded-3xl border border-[#C6933A]/30 bg-[#F3ECE0]/60 -rotate-2" />

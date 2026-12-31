@@ -112,9 +112,9 @@ export default function CardStudio({ onPinToWall, onBackHome, onViewWall }) {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-start">
           {/* Left Form Controls */}
-          <div className="space-y-6 rounded-3xl border border-[#1E1D1B]/10 bg-[#FFFDF9] p-6 shadow-sm lg:col-span-5 sm:p-7">
+          <div className="space-y-6 rounded-3xl border border-[#1E1D1B]/10 bg-[#FFFDF9] p-6 shadow-sm md:col-span-5 sm:p-7">
             {/* Theme Picker */}
             <div>
               <label className="block text-xs font-semibold tracking-wider text-[#66615B] uppercase">
@@ -147,7 +147,7 @@ export default function CardStudio({ onPinToWall, onBackHome, onViewWall }) {
             </div>
 
             {/* Recipient & Sender */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1">
               <div>
                 <label
                   htmlFor="teacher-name"
@@ -235,13 +235,13 @@ export default function CardStudio({ onPinToWall, onBackHome, onViewWall }) {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:gap-3">
               <button
                 type="button"
                 onClick={handlePin}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#C85A32] px-5 py-3 text-sm font-semibold text-[#FAF6EE] shadow-sm transition hover:bg-[#B24B26]"
+                className="col-span-2 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C85A32] px-5 py-3 text-sm font-semibold text-[#FAF6EE] shadow-sm transition hover:bg-[#B24B26] sm:flex-1"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-4 w-4 shrink-0" />
                 Ghim Lên Lưu Bút
               </button>
 
@@ -249,16 +249,16 @@ export default function CardStudio({ onPinToWall, onBackHome, onViewWall }) {
                 type="button"
                 onClick={handleDownload}
                 disabled={exporting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-5 py-3 text-sm font-semibold text-[#FAF6EE] shadow-sm transition hover:bg-[#254E39] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#1B3B2B] px-4 py-3 text-sm font-semibold text-[#FAF6EE] shadow-sm transition hover:bg-[#254E39] disabled:opacity-60 sm:px-5"
               >
-                <Download className="h-4 w-4 text-[#E8C57B]" />
+                <Download className="h-4 w-4 shrink-0 text-[#E8C57B]" />
                 {exporting ? 'Đang xuất...' : 'Tải Ảnh PNG'}
               </button>
 
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1E1D1B]/15 bg-[#FAF6EE] px-4 py-3 text-sm font-medium text-[#1E1D1B] transition hover:bg-[#F3ECE0]"
+                className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#1E1D1B]/15 bg-[#FAF6EE] px-4 py-3 text-sm font-medium text-[#1E1D1B] transition hover:bg-[#F3ECE0]"
                 title="Sao chép lời chúc"
               >
                 {copied ? (
@@ -290,10 +290,10 @@ export default function CardStudio({ onPinToWall, onBackHome, onViewWall }) {
           </div>
 
           {/* Right Live Card Preview */}
-          <div className="lg:col-span-7">
+          <div className="md:col-span-7">
             <div className="sticky top-24">
               <div
-                className={`relative overflow-hidden rounded-3xl border-2 p-8 shadow-xl transition-all duration-300 sm:p-12 ${activeTheme.bgClass} ${activeTheme.borderClass}`}
+                className={`relative overflow-hidden rounded-3xl border-2 p-6 shadow-xl transition-all duration-300 sm:p-12 ${activeTheme.bgClass} ${activeTheme.borderClass}`}
               >
                 {/* Inner hairline frame */}
                 <div
@@ -302,14 +302,14 @@ export default function CardStudio({ onPinToWall, onBackHome, onViewWall }) {
                 />
 
                 <div className="relative z-10 flex min-h-[380px] flex-col justify-between">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold tracking-widest uppercase ${activeTheme.badgeClass}`}
+                      className={`inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase sm:px-3 sm:text-[11px] sm:tracking-widest ${activeTheme.badgeClass}`}
                     >
                       Ngày Nhà Giáo Việt Nam • 20/11
                     </span>
                     <span
-                      className="font-serif text-sm italic opacity-80"
+                      className="shrink-0 whitespace-nowrap font-serif text-xs italic opacity-80 sm:text-sm"
                       style={{ color: activeTheme.accentColor }}
                     >
                       Tri Ân

@@ -1,4 +1,5 @@
 import { Film, X } from 'lucide-react';
+import { rootAsset } from '../utils/assetPath';
 
 export default function VideoMemoryModal({ isOpen, onClose }) {
   if (!isOpen) return null;
@@ -31,7 +32,7 @@ export default function VideoMemoryModal({ isOpen, onClose }) {
 
         <div className="overflow-hidden rounded-2xl border border-[#FAF6EE]/10 bg-black">
           <video
-            src="./videos/ky-niem-12a2.mp4"
+            src={rootAsset('videos/ky-niem-12a2.mp4')}
             controls
             autoPlay
             playsInline

@@ -92,13 +92,13 @@ export default function GratitudeWall({
               return (
                 <article
                   key={post.id}
-                  className="flex flex-col justify-between rounded-3xl border border-[#1E1D1B]/10 bg-[#FFFDF9] p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
+                  className="flex min-w-0 flex-col justify-between rounded-3xl border border-[#1E1D1B]/10 bg-[#FFFDF9] p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span
-                          className="inline-block h-2.5 w-8 rounded-full"
+                          className="inline-block h-2.5 w-8 rounded-full border border-[#1E1D1B]/15"
                           style={{ backgroundColor: theme.canvasBg[0] }}
                           title={theme.name}
                         />
@@ -120,15 +120,17 @@ export default function GratitudeWall({
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#1E1D1B]/10 pt-4">
-                    <div>
-                      <span className="font-script text-xl font-bold text-[#1B3B2B]">
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#1E1D1B]/10 pt-4">
+                    <div className="min-w-0 flex-1">
+                      <span className="block truncate font-script text-xl leading-tight font-bold text-[#1B3B2B]">
                         {post.senderName}
                       </span>
-                      <span className="ml-2 text-xs text-[#66615B]">• {post.date}</span>
+                      <span className="mt-0.5 block text-[11px] text-[#66615B]">
+                        {post.date}
+                      </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => onViewPost(post)}

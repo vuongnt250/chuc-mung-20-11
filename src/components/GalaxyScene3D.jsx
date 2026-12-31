@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { ArrowLeft, Film, Home } from 'lucide-react';
 import VideoMemoryModal from './VideoMemoryModal';
+import { rootAsset } from '../utils/assetPath';
 
 function createRoundedPhotoTexture(imageSrc, borderColor = '#E8C57B') {
   const canvas = document.createElement('canvas');
@@ -161,7 +162,7 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
     // Central Photo-Wrapped Planet (Ảnh Cô Phượng bọc quanh quả cầu)
     const sphereGeo = new THREE.SphereGeometry(3.2, 64, 64);
     const sphereMat = new THREE.MeshBasicMaterial({
-      map: createSphereWrapTexture('./images/co-phuong-sinh-nhat.jpg'),
+      map: createSphereWrapTexture(rootAsset('images/co-phuong-sinh-nhat.jpg')),
     });
     const planet = new THREE.Mesh(sphereGeo, sphereMat);
     scene.add(planet);
@@ -234,12 +235,12 @@ export default function GalaxyScene3D({ onBackToLetter, onEnterMainSite }) {
 
     // Orbiting 3D Photo Cards (Cô Phượng & 31 ảnh kỷ niệm 12A2)
     const galaxyPhotos = [
-      './images/co-phuong-sinh-nhat.jpg',
-      './images/co-giao-12a2.jpg',
-      './images/logo-12a2.jpg',
+      rootAsset('images/co-phuong-sinh-nhat.jpg'),
+      rootAsset('images/co-giao-12a2.jpg'),
+      rootAsset('images/logo-12a2.jpg'),
       ...Array.from({ length: 31 }, (_, idx) => {
         const num = String(idx + 1).padStart(2, '0');
-        return `./images/galaxy/mem-${num}.jpg`;
+        return rootAsset(`images/galaxy/mem-${num}.jpg`);
       }),
     ];
     const borderPalette = ['#F48FB1', '#E8C57B', '#90CAF9', '#FAF6EE'];

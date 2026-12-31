@@ -4,6 +4,7 @@ import { ArrowRight, Film, Heart, MailOpen, Sparkles, X } from 'lucide-react';
 import GalaxyScene3D from './GalaxyScene3D';
 import PetalHeartsCanvas from './PetalHeartsCanvas';
 import VideoMemoryModal from './VideoMemoryModal';
+import { rootAsset } from '../utils/assetPath';
 
 const TYPEWRITER_LINES = [
   'Cả một đời tận tụy với những chuyến đò, cô đã dành biết bao tâm huyết, yêu thương và sự kiên nhẫn để dìu dắt từng thế hệ học trò đến bến bờ tri thức. Cô Phượng ơi, đồng hành cùng một tập thể 12A2 đôi khi nghịch ngợm, bướng bỉnh, lắm trò và chẳng ít lần khiến cô phải đau đầu, chắc hẳn cô cũng đã có những lúc mệt mỏi lắm phải không ạ?',
@@ -125,9 +126,9 @@ export default function SurpriseExperience({ onEnterMainSite }) {
             {/* Soft Glowing Aura Behind Bouquet */}
             <div className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-[#F48FB1]/45 via-[#FFE4EC]/60 to-[#E8C57B]/35 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
             <img
-              src="./images/rose-bouquet.jpg"
+              src={rootAsset('images/rose-bouquet.jpg')}
               alt="Bó hoa hồng đỏ thắm tặng Cô Nguyễn Thị Phượng"
-              className="relative h-72 w-72 object-contain mix-blend-multiply drop-shadow-md sm:h-88 sm:w-88"
+              className="relative h-72 w-72 object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,black_72%,transparent_100%)] sm:h-88 sm:w-88"
             />
           </button>
 
@@ -256,7 +257,7 @@ export default function SurpriseExperience({ onEnterMainSite }) {
               <div className="flex flex-col items-center text-center md:col-span-4 md:border-r md:border-[#E57A96]/25 md:pr-6">
                 <div className="overflow-hidden rounded-2xl border-2 border-[#F2A6B8] bg-[#FAF6EE] p-1.5 shadow-md">
                   <img
-                    src="./images/co-phuong-sinh-nhat.jpg"
+                    src={rootAsset('images/co-phuong-sinh-nhat.jpg')}
                     alt="Cô Nguyễn Thị Phượng"
                     className="h-44 w-44 rounded-xl object-cover object-top sm:h-52 sm:w-52"
                   />
@@ -293,7 +294,7 @@ export default function SurpriseExperience({ onEnterMainSite }) {
               </div>
 
               {/* Right Column: Full Letter Without Scrolling */}
-              <div className="md:col-span-8">
+              <div className="pt-4 md:col-span-8 md:pt-1 md:pr-10">
                 <div className="max-h-[68vh] overflow-y-auto md:max-h-none md:overflow-visible whitespace-pre-line font-sans text-[13px] leading-[1.62] text-[#2F282B] sm:text-[13.8px]">
                   {typedText}
                   {!typingDone && (
